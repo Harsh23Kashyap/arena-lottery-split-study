@@ -174,7 +174,7 @@
       </div>
       <div class="grid split-57">
         <div class="span-5 prose">
-          <p>A second locally hash-sealed design compares three split rules on 1,000 session-resampled worlds, 384 inner splits per rule, with test sides matched on distinct votes per language.</p>
+          <p>A second locally hash-sealed design compares three split rules on 1,000 session-resampled worlds, 384 inner splits per rule, targeting the same number of distinct test votes per language. The vote-ID arm matches exactly; the session-ID arm misses the target by at most 18 votes.</p>
           <p>Holding out whole sessions instead of whole votes changes the worst-language gain by -0.006 points (-0.979 to 1.050), inside the 2.0-point margin: a tie. Holding out whole votes instead of the paper's row copies changes it by 0.648 (-1.689 to 2.787), which crosses the margin, so duplicate leakage is inconclusive.</p>
           <p>That contrast stays open because of session resampling: inner-split noise is 16.6 percent of its variance, and without it a half-width of 2.041 points would remain (a projection). The row-copy rule also trains on 1.22 times as many distinct votes, so the contrast carries a training-size difference.</p>
         </div>

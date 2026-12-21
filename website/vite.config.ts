@@ -8,7 +8,8 @@ function figures(): Plugin {
   return {
     name: "inline-figures",
     transformIndexHtml(html) {
-      const site = process.env.SITE_URL ?? "https://maximal-lotteries-sessions.pages.dev/";
+      const siteUrl = process.env.SITE_URL ?? "https://harsh-arena-lottery-splits.dhruv249983.chatgpt.site/";
+      const site = siteUrl ? siteUrl.replace(/\/+$/, "") + "/" : "";
       return html
         .replace(/<!--fig:([a-z-]+)-->/g, (_, name: string) => readFileSync(`${dir}${name}.html`, "utf8"))
         .replaceAll("%SITE_URL%", site)
