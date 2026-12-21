@@ -64,7 +64,7 @@
     {
       "path": "website/dist/index.html",
       "received_sha256": "2a754bc036a4e2420084ed590d4d80d0a53c0c83e962b05111c18a8a85fd0d7a",
-      "release_sha256": "567d5a03ef157295f2856ccf0c2a025f91a153d2dc6e83e411a03b4dc17bb08e"
+      "release_sha256": "5b99751315ecdafe5621b2924a79aa215e4db8c0f310b57bba6a8229bb3d9f13"
     },
     {
       "path": "website/dist/licenses/Lucide-ISC-MIT.txt",
@@ -94,7 +94,7 @@
     {
       "path": "website/index.html",
       "received_sha256": "ef1c58c870d470a14a390dbfefba28f03ee798b2e7a5d64c1676858799702af3",
-      "release_sha256": "89f482536e43d72faf14c16025d4e8fd8b5fdcd16f1872b57d79109b301a1602"
+      "release_sha256": "41d6138d6cd0ec26e8ec9df694d20ec50a4329453b552c734e11850813615e6d"
     },
     {
       "path": "website/public/licenses/Lucide-ISC-MIT.txt",
