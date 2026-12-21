@@ -1,0 +1,113 @@
+{
+ "ran": true,
+ "amendment": "AMENDMENT-2.md",
+ "command": "cd ../../toolkit && PRT_HEAVY_GB=6 python3 -m prt heavy -- ./.venv/bin/python ./scripts/run_amendment2.py",
+ "resume_command": "cd ../../toolkit && PRT_HEAVY_GB=6 python3 -m prt heavy -- ./.venv/bin/python ./scripts/run_amendment2.py --resume",
+ "started": "2026-12-15T09:52:37+0530",
+ "finished": "2026-12-16T12:30:23+0530",
+ "exit_code": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "started": "2026-12-15T09:52:37+0530",
+   "ended": "killed through prt heavy when fix round 1 paused at about 10:15 on 15 Dec",
+   "worlds_finished": 275,
+   "chunks_finished": "worlds 000 to 010, audit 000 to 003",
+   "last_chunk": "2026-12-15T10:00",
+   "receipt": null,
+   "note": "the parent was killed before it wrote a receipt, so progress.jsonl has a start event and no end event for this attempt"
+  },
+  {
+   "attempt": 2,
+   "queued": "2026-12-15T22:25:26+0530",
+   "admitted_and_started": "2026-12-16T11:48:31+0530",
+   "ended": "2026-12-16T12:30:23+0530",
+   "worlds_run": 725,
+   "chunks_run": "worlds 011 to 039",
+   "amended_part_seconds": 2512.032,
+   "analyze_part_seconds": 0.707,
+   "receipts": [
+    "receipts/amended-attempt1.json.gz",
+    "receipts/analyze.json.gz"
+   ],
+   "note": "logged by the runner as attempt 1 again, because it numbers attempts by counting receipts and attempt 1 left none; the second 'attempt 1' start in progress.jsonl (2026-12-16T11:48:31) is this resume. Its stdout reads '11 of 40 chunks already done'."
+  }
+ ],
+ "queue_wait": "the resume waited in the prt heavy queue from 2026-12-15T22:25:26 to 2026-12-16T11:48:31 (about 13 h 23 min): admission needs PRT_HEAVY_GB + 14 = 20 GB unheld memory while swap is over 6 GB and the compressor over 4 GB, and unheld memory read 16.3 to 18.5 GB from 21:57 to 23:11 on 15 Dec",
+ "kept_before_resume": {
+  "files_hashed": 15,
+  "unchanged_after_resume": 15,
+  "checks": "every kept chunk parsed, 25 records each, seeds contiguous from 20,000,000, no .part file; seals freeze.json (15 files), freeze-amendment-1.json (7) and freeze-amendment-2.json (7) matched at 21:57 on 15 Dec"
+ },
+ "worlds": 1000,
+ "n_inner": 384,
+ "seeds": [
+  20000000,
+  20000999
+ ],
+ "outputs": [
+  "results/amendment-2/endpoints.json",
+  "results/amendment-2/progress.jsonl",
+  "results/amendment-2/worlds/ (40 chunks)",
+  "results/amendment-2/audit/ (4 chunks)"
+ ],
+ "output_sha256": {
+  "results/amendment-2/endpoints.json": "292487577dc0073af7282a07dfd8744cbc9d90aa7c4f76f45b75c5427da84e00",
+  "results/amendment-2/progress.jsonl": "1c6a510751d4edcf2edaae639085f44136d4215adc075817bcd4100d08cf9aa8",
+  "results/amendment-2/worlds/chunk-000.jsonl": "0aa31e13e1fee59697522e3b2c4a4768120754ba399cb2545f4b145694c6c488",
+  "results/amendment-2/worlds/chunk-001.jsonl": "dbc68622002ba0cbd521c2da441df52e1dfbcd38d64a9e46fe663af24696a80f",
+  "results/amendment-2/worlds/chunk-002.jsonl": "e77b3f556a7c4ed614e9c949fb62b380acc804f061da6d11a92eec61e1c369cd",
+  "results/amendment-2/worlds/chunk-003.jsonl": "35d7777c5d91340d070529ef22972f8c0d54ccaa8e54f0b5dff2d337143267d8",
+  "results/amendment-2/worlds/chunk-004.jsonl": "df781fc582135350fdbbf0d4704f0b925d09018df9531b215909b4c164904a2d",
+  "results/amendment-2/worlds/chunk-005.jsonl": "d63313264f4fa2ff153fa23e407de65007e0b4a491b5bbb6c824959bf9ab0422",
+  "results/amendment-2/worlds/chunk-006.jsonl": "3ca81fbad5e1235ee4faa8a7e0bf6c184d7108139f550d60d4a45231a3ad6481",
+  "results/amendment-2/worlds/chunk-007.jsonl": "ddc19a5177288a38e4e914d03b9806e7615ff8f5c0e139142ed0fbf358fe6357",
+  "results/amendment-2/worlds/chunk-008.jsonl": "05b39ddf53f6d494b16899b45792eac667441c2b9597059413450359cad450fa",
+  "results/amendment-2/worlds/chunk-009.jsonl": "b84da1480b39cc208f02d9ddcc0975cacacff9d79d3690a81769419237ea4017",
+  "results/amendment-2/worlds/chunk-010.jsonl": "4c348f1f8a80040d207d75d76a8c4f0fe1e1c77259e689dfb37b9f4d5892259a",
+  "results/amendment-2/worlds/chunk-011.jsonl": "27e419c61f0d396ba3e389883e3049166ab6c4c762e669133620ab0997898348",
+  "results/amendment-2/worlds/chunk-012.jsonl": "f917a2a5128c9932f27cc26493495189c9b2b16a3406f4d9300d1af2c31e9f59",
+  "results/amendment-2/worlds/chunk-013.jsonl": "d965bec32fc9b02229e373d237ccc9f47e68435f70b807db3757cb5f3deead3b",
+  "results/amendment-2/worlds/chunk-014.jsonl": "0bcdc269509720dce6f1343ebf88ee6de8e839cf82f32a1ea4c43777c273c2ac",
+  "results/amendment-2/worlds/chunk-015.jsonl": "33f6c458dab523c5b21542fccc9a63f857919a27a671b16009df6b4c9bd4d65c",
+  "results/amendment-2/worlds/chunk-016.jsonl": "ca1911c39d3dbd9a53b557ccbb3801e942c6f58c108d62a8773326bd8e27cdd2",
+  "results/amendment-2/worlds/chunk-017.jsonl": "502059d79aec74feda6db2be2ae7d441fe5d155f2be2dd9ba6f3a1f7fbfd8156",
+  "results/amendment-2/worlds/chunk-018.jsonl": "c31605d6a2a53cc432c0bbf066da4504a1ac58a5a7d5a541eb560927666aae24",
+  "results/amendment-2/worlds/chunk-019.jsonl": "531b2164dee730068bc3af201251e8afd5cba3afe4a5865ba176cc57e6301e36",
+  "results/amendment-2/worlds/chunk-020.jsonl": "37feb627bf5aebcd29de759b48f29b88b5ec55a020897be6789d77e64942bf61",
+  "results/amendment-2/worlds/chunk-021.jsonl": "d80041a1f4d52f793aff485f75f2378012ad843a2e69cc1f7b6332cfa20314f4",
+  "results/amendment-2/worlds/chunk-022.jsonl": "5687c767acea6ede4d54db171587d3ffb32fef4d962fb22fff411985981d7cda",
+  "results/amendment-2/worlds/chunk-023.jsonl": "b7c47076cb3814a9899954bdb77a899a9c81644ae77011d010b0986a954ee34e",
+  "results/amendment-2/worlds/chunk-024.jsonl": "c0df99f600e317412c873a9288ca5d6942e2a8e8beb9813dbd6de1394a372e56",
+  "results/amendment-2/worlds/chunk-025.jsonl": "d2749e70d8fff6838c30acfd0acbb0ff07a0f34df1d54361c70c370891e7a8ed",
+  "results/amendment-2/worlds/chunk-026.jsonl": "44d7746eb53a19c205290c13c1faa52c6188431887cd61a564f76957bad29f14",
+  "results/amendment-2/worlds/chunk-027.jsonl": "47c75f6787771d711f55ca077b96622dc0e96b2be7416c0c134abfcb03b7f64d",
+  "results/amendment-2/worlds/chunk-028.jsonl": "d18d4ec83a5fffcf0c1c1ce9365d12a4d57b2d653e019e59d6438c21752cb4ca",
+  "results/amendment-2/worlds/chunk-029.jsonl": "01b92c2f10b899e13f7120d6dc0e92dfa1c2c84c6d331b988c8ef2b888d2c823",
+  "results/amendment-2/worlds/chunk-030.jsonl": "c59227758eabf3da8a41f72bfa8f44bf3017ebbef60dc5918ed5ca896f0049dd",
+  "results/amendment-2/worlds/chunk-031.jsonl": "c4572deae9a9d667702dfaee3df2fcc241adbd78d34086ac0f79a5f746c6fa1d",
+  "results/amendment-2/worlds/chunk-032.jsonl": "a7b47a4c28378d5ed4f6f27b7b65663b82fb0e92ef685b271a9b9aef51043e0b",
+  "results/amendment-2/worlds/chunk-033.jsonl": "d764b50c57d7d1f5715339308f942ddf29b728dc56880d92591924ad4f599e87",
+  "results/amendment-2/worlds/chunk-034.jsonl": "ad551fcba038aa4131de27be5aedcc2f44705cc8fccce83f21cdfefd19b77cf2",
+  "results/amendment-2/worlds/chunk-035.jsonl": "f4dd6338cb5a68883a2ae6441a82973e7425aa38055bb3685670c540bfdc702e",
+  "results/amendment-2/worlds/chunk-036.jsonl": "2918feeedd292edd3f0bc134620ab220a851fe625dd3850b4409b794d4d180b4",
+  "results/amendment-2/worlds/chunk-037.jsonl": "0f3d7cbb879e4083a28419a02e7baa797f7386e86f7d90df3cf7748b79b9765a",
+  "results/amendment-2/worlds/chunk-038.jsonl": "b3892e13759e28cba82351b71be7c2805232a45fff49b43534a3063a0f3ea3ea",
+  "results/amendment-2/worlds/chunk-039.jsonl": "efb7440dd2a893a713484c56360546868f5338a06824a153243c538a5c2b00e5",
+  "results/amendment-2/audit/chunk-000.jsonl.gz": "c0a5ecc004cf262c4f28237da2b62890e271fc86088ec539719eda6c2bfede53",
+  "results/amendment-2/audit/chunk-001.jsonl.gz": "65a4079ad32521cf10f18ae1dad36dea0d9c1e44753368a0663dc8a60a7a69a5",
+  "results/amendment-2/audit/chunk-002.jsonl.gz": "cd9e3f0726a4cc6c5a3bc1655bf91182a012213e695a0b063bf0a736430532d6",
+  "results/amendment-2/audit/chunk-003.jsonl.gz": "8b6f08d7ebcff9ddf181d57b5760c4c81e6a82fe9eb5a327084a6f375650108b"
+ },
+ "receipts": 2,
+ "receipt_dir": "results/amendment-2/receipts/",
+ "console_logs": [
+  "results/amendment-2-console.log",
+  "results/amendment-2-resume-console.log"
+ ],
+ "decision": {
+  "margin_points": 2.0,
+  "duplicate_leakage_vote_minus_rows": "inconclusive",
+  "session_leakage_session_minus_vote": "tie"
+ }
+}

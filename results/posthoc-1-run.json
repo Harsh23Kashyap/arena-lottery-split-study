@@ -1,0 +1,21 @@
+{
+ "ran": true,
+ "label": "post-hoc re-analysis (panel ruling 1), no lottery fitted",
+ "command": "cd . && .venv/bin/python scripts/posthoc_ruling1.py",
+ "started": "2026-12-15T07:11:37+0530",
+ "finished": "2026-12-15T07:12:32+0530",
+ "exit_code": 0,
+ "timing_note": "started is the output file time minus the 54.7 s wall time printed by time(1); log in private/scratch",
+ "inputs": {
+  "results/extension/primary_sessions.jsonl": "77161b988841dda71b348c78d1815d46c6df6a8ccb9af9efdad6c54ee0fb35b2",
+  "results/amendment-1/amended_sessions.jsonl": "3bdd267e497d805566cb5d20783dfeee90d31b5a5958667a875fc18812d4e8ba"
+ },
+ "outputs": [
+  "results/posthoc-1/endpoints.json"
+ ],
+ "output_sha256": {
+  "results/posthoc-1/endpoints.json": "f32464e5f1c59222b91deddee02d9eb11aa5c98e6c508de67da487bcfbf84437"
+ },
+ "receipts": 0,
+ "receipts_note": "light analysis run directly, as the stage rules require; no expensive call"
+}

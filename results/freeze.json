@@ -1,0 +1,21 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-09T13:30:47+0530",
+ "files": {
+  "PROTOCOL.md": "ae733a51b0bffe331f67675ac3b368c77fef5d5a45abe3601c8cb0b0b8c4de0b",
+  "environment/pyproject.toml": "abc2c3c750f901149a7a38c87756effcb7b56cb87fa0eb7108d1fd04c4051581",
+  "environment/uv.lock": "09ca72d814c3a2c8ed1af83274b6da050b5959c793e9047c57477528b327a31c",
+  "scripts/analyze_extension.py": "3a7267b96914e0a9af3a614174ccd163f359d350b4e5d690e51aa3bd7914a99d",
+  "scripts/run_extension.py": "30422f42474b2028898b97ccb143351545fa749e06f01298f227d2dd9c3ab4b0",
+  "src/maxlot/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/maxlot/data.py": "0688fc4dae4f2961b30e5f3d7589c2b36bbf3831fdbe6a2bc7ef411d7b5768b1",
+  "src/maxlot/evaluate.py": "315762ce5046371ba5430e21f28144f3660c51a1886f8d0e1cf4d91d76365a51",
+  "src/maxlot/experiment.py": "d2be3e39c5fd96fed7b2e028eeabf74fc625f095e977988bd6df34e20edb66bc",
+  "src/maxlot/lottery.py": "5ad87e97e7bce16ca58f536a34f3af958f754b5f9c539e21195a64347b3c84ca",
+  "src/maxlot/protocols.py": "33ee7d356bda9a04bca07f1c1d96c6d07ea4bb6511a697c3577d09b43e0696df",
+  "tests/conftest.py": "ab35239f8ae7e25d1ca221cdde4f280890d74fd7ffc2fb2cbab874857332cf1e",
+  "tests/test_lottery.py": "78ea6220c04ccc07a65d3b0cd60504347791804e50e5357a66171104b32f9b7d",
+  "tests/test_protocols.py": "4e17ef2ff35d449ceb122e28d78280d9be6503a797129ec6405abcb646d83b74",
+  "tests/test_runner.py": "772089cd83148be7aad70070650a3a180ceaa10318f61cacdbcd624d2980db31"
+ }
+}

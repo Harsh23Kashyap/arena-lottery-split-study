@@ -1,0 +1,21 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && PRT_HEAVY_GB=4 python3 -m prt heavy -- ./.venv/bin/python ./scripts/run_extension.py",
+ "started": "2026-12-09T13:33:22+0530",
+ "finished": "2026-12-09T14:06:10+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/endpoints.json",
+  "results/extension/control-heldout.jsonl",
+  "results/extension/control-weights.jsonl",
+  "results/extension/primary_sessions.jsonl",
+  "results/extension/secondary_votes.jsonl",
+  "results/extension/secondary_time.jsonl",
+  "results/extension/secondary_untouched.jsonl",
+  "results/extension/progress.jsonl"
+ ],
+ "receipts": 6,
+ "receipt_dir": "results/extension/receipts/",
+ "console_log": "results/extension-console.log",
+ "note": "started time includes about 40 seconds waiting in the heavy queue; the first part started 2026-12-09T13:34:03"
+}

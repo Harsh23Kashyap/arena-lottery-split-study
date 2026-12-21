@@ -1,0 +1,756 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Under the paper's held-out protocol, 55.06 percent of test rows copy a training vote and 58.60 percent share a session with one (200 replications, 37,109 votes).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/control/dup_share_mean",
+    "results/extension/endpoints.json#/control/session_share_mean",
+    "results/baseline/cohort-structure.json"
+   ],
+   "display_values": [
+    "55.06",
+    "58.60",
+    "55",
+    "59",
+    "200",
+    "37,109"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Holding out whole sessions, the robust lottery at rho 0.4 raises the worst-language held-out win rate over the maximal lottery by 7.3 points (95 percent percentile interval over bootstrap worlds 2.2 to 12.3, 10,000 session-resampled worlds).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/primary/session/worst_group_gain_rho0.4_vs_rho0/mean",
+    "results/extension/endpoints.json#/primary/session/worst_group_gain_rho0.4_vs_rho0/p2.5",
+    "results/extension/endpoints.json#/primary/session/worst_group_gain_rho0.4_vs_rho0/p97.5",
+    "results/extension/endpoints.json#/primary/session/worst_group_gain_rho0.4_vs_rho0/n",
+    "results/extension-validation.json",
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "7.328",
+    "2.186",
+    "12.309",
+    "7.3",
+    "2.2",
+    "12.3",
+    "0.4",
+    "10,000",
+    "95"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The gain is positive in 9,982 of 10,000 worlds (99.82 percent).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/primary/session/worst_group_gain_rho0.4_vs_rho0/share_positive"
+   ],
+   "display_values": [
+    "9,982",
+    "10,000",
+    "99.82",
+    "99.8"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "With the paper's copy-level split on the same worlds, the gain is 6.6 points (1.2 to 11.8).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/primary/rows/worst_group_gain_rho0.4_vs_rho0/mean",
+    "results/extension/endpoints.json#/primary/rows/worst_group_gain_rho0.4_vs_rho0/p2.5",
+    "results/extension/endpoints.json#/primary/rows/worst_group_gain_rho0.4_vs_rho0/p97.5"
+   ],
+   "display_values": [
+    "6.581",
+    "1.199",
+    "11.754",
+    "6.6",
+    "1.2",
+    "11.8"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The paired difference between the two split rules is 0.7 points (95 percent interval -3.6 to 4.9), which crosses the pre-set 2.0-point tie margin on both sides, so whether leakage moves the gain is inconclusive.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/primary/leakage_contrast_session_minus_rows/mean",
+    "results/extension/endpoints.json#/primary/leakage_contrast_session_minus_rows/p2.5",
+    "results/extension/endpoints.json#/primary/leakage_contrast_session_minus_rows/p97.5",
+    "results/extension/endpoints.json#/decision/leakage_contrast",
+    "results/extension/endpoints.json#/decision/margin_points"
+   ],
+   "display_values": [
+    "0.746",
+    "-3.631",
+    "4.860",
+    "0.7",
+    "-3.6",
+    "4.9",
+    "2.0"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The protocol projected a world-level SD near 0.7 for that difference; the observed SD was 2.168.",
+   "label": "clean rerun",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/extension/endpoints.json#/primary/leakage_contrast_session_minus_rows/sd"
+   ],
+   "display_values": [
+    "0.7",
+    "2.168",
+    "2.2"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "On the 29,722 votes in sessions no lottery saw before the seal, the gain is 8.0 points (3.3 to 12.5, 2,000 worlds); this cohort is smaller than the full 37,109 votes, so its test sides are smaller and, since the held-out metric depends on test size, the level is not directly comparable to the primary 7.3.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/secondary_untouched/session/worst_group_gain_rho0.4_vs_rho0/mean",
+    "results/extension/endpoints.json#/secondary_untouched/session/worst_group_gain_rho0.4_vs_rho0/p2.5",
+    "results/extension/endpoints.json#/secondary_untouched/session/worst_group_gain_rho0.4_vs_rho0/p97.5",
+    "results/extension-validation.json#/recomputed/data_counts/untouched_votes"
+   ],
+   "display_values": [
+    "29,722",
+    "8.029",
+    "3.261",
+    "12.497",
+    "8.0",
+    "3.3",
+    "12.5",
+    "2,000",
+    "37,109",
+    "7.3"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "With no copy of a vote crossing the split, the gain is 7.3 points (2.3 to 12.3, 2,000 worlds).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/secondary_votes/vote/worst_group_gain_rho0.4_vs_rho0/mean",
+    "results/extension/endpoints.json#/secondary_votes/vote/worst_group_gain_rho0.4_vs_rho0/p2.5",
+    "results/extension/endpoints.json#/secondary_votes/vote/worst_group_gain_rho0.4_vs_rho0/p97.5"
+   ],
+   "display_values": [
+    "7.317",
+    "2.321",
+    "12.308",
+    "7.3",
+    "2.3",
+    "12.3",
+    "2,000"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Training on each language's earliest 80 percent of votes and testing on the latest 20 percent gives 8.2 points, but the interval (-3.4 to 21.7) crosses 0.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/secondary_time/time/worst_group_gain_rho0.4_vs_rho0/mean",
+    "results/extension/endpoints.json#/secondary_time/time/worst_group_gain_rho0.4_vs_rho0/p2.5",
+    "results/extension/endpoints.json#/secondary_time/time/worst_group_gain_rho0.4_vs_rho0/p97.5"
+   ],
+   "display_values": [
+    "80",
+    "20",
+    "8.246",
+    "-3.405",
+    "21.650",
+    "8.2",
+    "-3.4",
+    "21.7"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Our control reproduces the paper's held-out gap (-5.97, -3.24, -1.82 at rho 0, 0.4, 1.0) and Gemini 2.5 Pro's lottery weight (72.97, 51.86, 34.60 percent), matching the displayed two-decimal values within rounding.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/fidelity/R3",
+    "results/extension/endpoints.json#/fidelity/R5",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "-5.972",
+    "-3.236",
+    "-1.818",
+    "-5.97",
+    "-3.24",
+    "-1.82",
+    "72.966",
+    "51.859",
+    "34.601",
+    "72.97",
+    "51.86",
+    "34.60",
+    "0",
+    "0.4",
+    "1.0",
+    "2.5"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Table 1 at rho 0.4 reproduces within 0.6 points: Russian 35.68 against 35.71 reported, overall 44.48 against 44.24, with the protocol inferred because its code is not released.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/fidelity/R4",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "0.6",
+    "0.584",
+    "35.679",
+    "35.68",
+    "35.71",
+    "44.477",
+    "44.48",
+    "44.24",
+    "1"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The released votes reproduce the paper's filtered counts exactly: 37,109 votes (English 26,172, Polish 4,842, Russian 3,530, Chinese 2,565) in 34,530 sessions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/baseline/cohort-structure.json",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "37,109",
+    "26,172",
+    "4,842",
+    "3,530",
+    "2,565",
+    "34,530",
+    "23"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Only 4,624 of 37,109 votes (12.5 percent) sit in the 2,045 sessions with more than one vote.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/baseline/cohort-structure.json",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "4,624",
+    "37,109",
+    "12.5",
+    "2,045"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "Post-hoc re-analysis of the paper's split, rho 0 to rho 1 on 10,000 worlds: the train-test gap shrinks by 4.5 points (95 percent percentile interval over bootstrap worlds 1.1 to 7.8), the train overall win rate changes by -5.0 (-7.0 to -3.3) and the held-out overall win rate by -0.6 (-4.6 to 3.0), an interval that includes 0.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/posthoc-1/endpoints.json#/figure_b4_paired/rows/gap_change_rho1_minus_rho0",
+    "results/posthoc-1/endpoints.json#/figure_b4_paired/rows/train_change_rho1_minus_rho0",
+    "results/posthoc-1/endpoints.json#/figure_b4_paired/rows/heldout_change_rho1_minus_rho0",
+    "results/posthoc-1-validation.json",
+    "results/posthoc-1-run.json",
+    "results/amendment-2-rerun.json#/posthoc_1_endpoints/identical"
+   ],
+   "display_values": [
+    "4.5",
+    "1.1",
+    "7.8",
+    "-5.0",
+    "-7.0",
+    "-3.3",
+    "-0.6",
+    "-4.6",
+    "3.0",
+    "10,000",
+    "0",
+    "1",
+    "95"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Post-hoc re-analysis with sessions held out, rho 0 to rho 1 on 10,000 worlds: the gap shrinks by 6.8 points (3.2 to 10.5), the train overall win rate changes by -5.3 (-7.0 to -3.8) and the held-out overall win rate by +1.5 (-2.4 to 5.3), an interval that includes 0.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/posthoc-1/endpoints.json#/figure_b4_paired/session/gap_change_rho1_minus_rho0",
+    "results/posthoc-1/endpoints.json#/figure_b4_paired/session/train_change_rho1_minus_rho0",
+    "results/posthoc-1/endpoints.json#/figure_b4_paired/session/heldout_change_rho1_minus_rho0",
+    "results/posthoc-1-validation.json",
+    "results/posthoc-1-run.json",
+    "results/amendment-2-rerun.json#/posthoc_1_endpoints/identical"
+   ],
+   "display_values": [
+    "6.8",
+    "3.2",
+    "10.5",
+    "-5.3",
+    "-7.0",
+    "-3.8",
+    "+1.5",
+    "1.5",
+    "-2.4",
+    "5.3",
+    "10,000",
+    "0",
+    "1"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Against Gemini 2.5 Pro, the robust lottery's held-out lead is above 0 in Polish (9.6, 4.4 to 15.1), Russian (11.7, 6.4 to 16.8) and Chinese (11.3, 6.0 to 16.6), but English (3.9, -0.8 to 8.8) and overall (1.6, -1.9 to 5.4) cross 0.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/primary/session/rho0.4_minus_gemini/pl",
+    "results/extension/endpoints.json#/primary/session/rho0.4_minus_gemini/ru",
+    "results/extension/endpoints.json#/primary/session/rho0.4_minus_gemini/zh",
+    "results/extension/endpoints.json#/primary/session/rho0.4_minus_gemini/en",
+    "results/extension/endpoints.json#/primary/session/rho0.4_minus_gemini/overall"
+   ],
+   "display_values": [
+    "9.626",
+    "4.421",
+    "15.063",
+    "9.6",
+    "4.4",
+    "15.1",
+    "11.700",
+    "6.353",
+    "16.849",
+    "11.7",
+    "6.4",
+    "16.8",
+    "11.316",
+    "6.010",
+    "16.605",
+    "11.3",
+    "6.0",
+    "16.6",
+    "3.853",
+    "-0.814",
+    "8.846",
+    "3.9",
+    "-0.8",
+    "8.8",
+    "1.591",
+    "-1.886",
+    "5.425",
+    "1.6",
+    "-1.9",
+    "5.4",
+    "2.5"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "Under the paper's split the overall lead over Gemini 2.5 Pro is 0.03 points (-2.97 to 3.69); the paper's Table 1 margin is 0.02.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoints.json#/primary/rows/rho0.4_minus_gemini/overall",
+    "GAP.md"
+   ],
+   "display_values": [
+    "0.032",
+    "0.03",
+    "-2.965",
+    "-2.97",
+    "3.688",
+    "3.69",
+    "0.02",
+    "1",
+    "2.5"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "The analysis ran under a locally hash-sealed protocol; a second implementation recomputed the endpoints from the stored per-world results (42 of 42 checks, 9 of 9 planted corruptions rejected), and a clean rerun in a fresh environment reproduced the six per-world result files byte for byte and all 791 fields of endpoints.json exactly.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/freeze.json",
+    "results/extension-validation.json",
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "42",
+    "9",
+    "791",
+    "six"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "Our LP solver (scipy HiGHS) matched the authors' LP, run with the free ECOS solver, within 5.3e-12 on 66 problems.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/lp-crosscheck.json"
+   ],
+   "display_values": [
+    "5.3e-12",
+    "66"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "Rerun under a locally hash-sealed amendment with 192 inner splits per world on the first 2,000 primary worlds, the paired difference between the two split rules is 0.7 points (95 percent interval -1.2 to 2.5): the lower end rules out the paper's copy-level split inflating the gain by the 2.0-point margin, but the upper end crosses it, so the label stays inconclusive.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/endpoints.json#/D_amended/mean",
+    "results/amendment-1/endpoints.json#/D_amended/p2.5",
+    "results/amendment-1/endpoints.json#/D_amended/p97.5",
+    "results/amendment-1/endpoints.json#/decision/leakage_contrast_amended",
+    "results/amendment-1-validation.json",
+    "AMENDMENT-1.md",
+    "results/amendment-1-rerun.json"
+   ],
+   "display_values": [
+    "192",
+    "2,000",
+    "0.743",
+    "-1.205",
+    "2.453",
+    "0.7",
+    "-1.2",
+    "2.5",
+    "2.0"
+   ]
+  },
+  {
+   "id": "C21",
+   "text": "Inner-split noise was 91 percent of the sealed run's world-level variance for that difference (outer SD 0.65 points), so 192 splits narrowed its interval from 8.5 points wide to 3.7.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/endpoints.json#/variance_decomposition/outer_share_of_var_D16",
+    "results/amendment-1/endpoints.json#/variance_decomposition/outer_sd",
+    "results/extension/endpoints.json#/primary/leakage_contrast_session_minus_rows/p2.5",
+    "results/extension/endpoints.json#/primary/leakage_contrast_session_minus_rows/p97.5",
+    "results/amendment-1/endpoints.json#/D_amended/p2.5",
+    "results/amendment-1/endpoints.json#/D_amended/p97.5",
+    "results/amendment-1-rerun.json"
+   ],
+   "display_values": [
+    "91",
+    "0.65",
+    "0.651",
+    "192",
+    "8.5",
+    "3.7"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "At that outer spread a normal-approximation floor of 1.275 points on the half-width remains, so on that projection more inner splits alone would not bring the interval inside the 2.0-point margin at this data size; this is a projection from the measured variance parts, not a run.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/endpoints.json#/variance_decomposition/half_width_floor_normal",
+    "results/amendment-1/endpoints.json#/decision/resolvable_by_more_splits",
+    "results/amendment-1-rerun.json"
+   ],
+   "display_values": [
+    "1.275",
+    "1.3",
+    "2.0"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "In the amended worlds the worst-language gain with sessions held out is 7.3 points (2.8 to 11.0), positive in 2,000 of 2,000 worlds; the sealed primary value of C2 stands.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment-1/endpoints.json#/G_session_amended/mean",
+    "results/amendment-1/endpoints.json#/G_session_amended/p2.5",
+    "results/amendment-1/endpoints.json#/G_session_amended/p97.5",
+    "results/amendment-1/endpoints.json#/G_session_amended/share_positive",
+    "results/amendment-1-rerun.json"
+   ],
+   "display_values": [
+    "7.304",
+    "7.3",
+    "2.803",
+    "2.8",
+    "11.022",
+    "11.0",
+    "2,000"
+   ]
+  },
+  {
+   "id": "C24",
+   "label": "clean rerun",
+   "text": "At rho 0 the maximal lottery's train overall win rate is 50 in every world (largest deviation 7e-15), an identity of the paper's Definition 2, and no lottery has a higher worst-case win rate on the train votes; so the train side's fall as rho grows is partly forced by the definition and is not evidence of reduced overfitting.",
+   "evidence": [
+    "results/posthoc-1/endpoints.json#/figure_b4_paired/session/train_overall_rho0_max_abs_dev_from_50",
+    "results/posthoc-1/endpoints.json#/figure_b4_paired/rows/train_overall_rho0_max_abs_dev_from_50",
+    "results/posthoc-1-validation.json",
+    "results/amendment-2-rerun.json#/posthoc_1_endpoints/identical"
+   ],
+   "display_values": [
+    "50",
+    "7e-15",
+    "0",
+    "2"
+   ]
+  },
+  {
+   "id": "C25",
+   "label": "clean rerun",
+   "text": "Post-hoc, on the same 10,000 worlds the held-out gap at rho 0 is 3.8 points more negative with sessions held out than under the paper's split (95 percent percentile interval over bootstrap worlds -7.7 to -0.1).",
+   "evidence": [
+    "results/posthoc-1/endpoints.json#/figure_b4_paired/rho0_gap_session_minus_rows",
+    "results/posthoc-1-validation.json",
+    "results/amendment-2-rerun.json#/posthoc_1_endpoints/identical"
+   ],
+   "display_values": [
+    "3.8",
+    "-3.8",
+    "-7.7",
+    "-0.1",
+    "10,000",
+    "0",
+    "95"
+   ]
+  },
+  {
+   "id": "C26",
+   "label": "actual local execution",
+   "text": "At the same number of test rows, the paper's split puts 1.43 times as many distinct votes on the test side as the session rule in every language (English 4,743.7 against 3,309.3 per split, 500 replayed worlds), so the session-minus-copy differences mix leakage with test size and are a protocol difference, not a leakage estimate.",
+   "evidence": [
+    "results/posthoc-1/endpoints.json#/split_sizes/ratio_rows_over_session/test_votes",
+    "results/posthoc-1/endpoints.json#/split_sizes/rows/test_votes/en/mean",
+    "results/posthoc-1/endpoints.json#/split_sizes/session/test_votes/en/mean",
+    "results/posthoc-1/endpoints.json#/split_sizes/worlds_replayed"
+   ],
+   "display_values": [
+    "1.43",
+    "4,743.7",
+    "3,309.3",
+    "500"
+   ]
+  },
+  {
+   "id": "C27",
+   "label": "clean rerun",
+   "text": "Post-hoc, on the first 2,000 primary worlds, 66 percent of the primary gain's world-level variance is session-resampling variance and the rest inner-split noise (outer SD 2.1 points); without the inner noise a normal-approximation interval would be about 8.3 points wide, against 10.1 for the sealed interval.",
+   "evidence": [
+    "results/posthoc-1/endpoints.json#/G_decomposition/outer_share_of_var_G16",
+    "results/posthoc-1/endpoints.json#/G_decomposition/outer_sd",
+    "results/posthoc-1/endpoints.json#/G_decomposition/outer_only_width_normal",
+    "results/posthoc-1/endpoints.json#/G_decomposition/sealed_interval_width_10000_worlds",
+    "results/posthoc-1/endpoints.json#/G_decomposition/worlds",
+    "results/posthoc-1-validation.json",
+    "results/amendment-2-rerun.json#/posthoc_1_endpoints/identical"
+   ],
+   "display_values": [
+    "66",
+    "2.1",
+    "8.3",
+    "10.1",
+    "2,000"
+   ]
+  },
+  {
+   "id": "C28",
+   "label": "actual local execution",
+   "text": "Post-hoc fidelity row with no tolerance set in advance: the control's worst-language gain at rho 0.4 is 6.273 points (Russian, 35.679 minus 29.406) against the paper's 6.72 (35.71 minus 28.99), a difference of -0.447.",
+   "evidence": [
+    "results/extension/endpoints.json#/fidelity/R4/rho=0.4/ours_en_pl_zh_ru_overall/3",
+    "results/extension/endpoints.json#/fidelity/R4/rho=0.0/ours_en_pl_zh_ru_overall/3",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "6.273",
+    "35.679",
+    "29.406",
+    "6.72",
+    "35.71",
+    "28.99",
+    "-0.447",
+    "0.4"
+   ]
+  },
+  {
+   "id": "C29",
+   "label": "separately implemented local validation",
+   "text": "On the 100 audited worlds of the size-matched ablation, a second implementation found 0 shared sessions and 0 shared votes between train and test in the session-ID arm (the paper's split shared 3,843 sessions in the first world), recomputed 600 held-out win-rate vectors from the raw votes within 1e-9 and rejected 8 of 8 planted corruptions.",
+   "evidence": [
+    "results/amendment-2-experiment-validation.json#/worlds_checked",
+    "results/amendment-2-experiment-validation.json#/recomputed/shared_sessions_by_arm_world0/rows",
+    "results/amendment-2-experiment-validation.json#/recomputed/held_out_win_rate_vectors",
+    "results/amendment-2-experiment-validation.json#/tolerance_win_rate",
+    "results/amendment-2-experiment-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "100",
+    "0",
+    "3,843",
+    "600",
+    "1e-9",
+    "8"
+   ]
+  },
+  {
+   "id": "C30",
+   "text": "In a locally hash-sealed, size-matched ablation (1,000 worlds, 384 inner splits per arm, test sides matched on distinct votes per language), holding out whole sessions instead of whole votes changes the worst-language gain by -0.006 points (95 percent percentile interval over bootstrap worlds -0.979 to 1.050), inside the 2.0-point margin: a tie, so at this data size splitting by session changes nothing measurable beyond splitting by vote.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-2/endpoints.json#/contrasts/session_leakage_session_minus_vote/mean",
+    "results/amendment-2/endpoints.json#/contrasts/session_leakage_session_minus_vote/p2.5",
+    "results/amendment-2/endpoints.json#/contrasts/session_leakage_session_minus_vote/p97.5",
+    "results/amendment-2/endpoints.json#/contrasts/session_leakage_session_minus_vote/n",
+    "results/amendment-2/endpoints.json#/decision/session_leakage_session_minus_vote",
+    "results/amendment-2/endpoints.json#/decision/margin_points",
+    "results/amendment-2/endpoints.json#/n_inner",
+    "results/amendment-2-validation.json#/recomputed/C_sess",
+    "AMENDMENT-2.md",
+    "results/freeze-amendment-2.json"
+   ],
+   "display_values": [
+    "-0.006",
+    "-0.979",
+    "1.050",
+    "-0.98",
+    "1.05",
+    "0.0",
+    "1,000",
+    "384",
+    "2.0",
+    "95"
+   ]
+  },
+  {
+   "id": "C31",
+   "text": "In the same ablation, holding out whole votes instead of the paper's row copies changes the gain by 0.648 points (-1.689 to 2.787); the interval crosses the 2.0-point margin, so duplicate leakage is inconclusive.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-2/endpoints.json#/contrasts/duplicate_leakage_vote_minus_rows/mean",
+    "results/amendment-2/endpoints.json#/contrasts/duplicate_leakage_vote_minus_rows/p2.5",
+    "results/amendment-2/endpoints.json#/contrasts/duplicate_leakage_vote_minus_rows/p97.5",
+    "results/amendment-2/endpoints.json#/decision/duplicate_leakage_vote_minus_rows",
+    "results/amendment-2-validation.json#/recomputed/C_dup"
+   ],
+   "display_values": [
+    "0.648",
+    "-1.689",
+    "2.787",
+    "0.6",
+    "-1.7",
+    "2.8",
+    "2.0"
+   ]
+  },
+  {
+   "id": "C32",
+   "text": "In that ablation the worst-language gain is 6.6 points (1.8 to 10.8) under the paper's row-copy split, 7.3 (3.6 to 10.7) with whole votes held out and 7.3 (3.6 to 10.5) with whole sessions held out, positive in 999, 1,000 and 1,000 of 1,000 worlds.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-2/endpoints.json#/gain_by_arm/rows",
+    "results/amendment-2/endpoints.json#/gain_by_arm/vote",
+    "results/amendment-2/endpoints.json#/gain_by_arm/session",
+    "results/amendment-2-validation.json"
+   ],
+   "display_values": [
+    "6.6",
+    "1.8",
+    "10.8",
+    "7.3",
+    "3.6",
+    "10.7",
+    "10.5",
+    "999",
+    "1,000",
+    "6.615",
+    "7.263",
+    "7.257"
+   ]
+  },
+  {
+   "id": "C33",
+   "text": "Duplicate leakage stays inconclusive because of session resampling, not split noise: inner-split noise is 16.6 percent of its world-level variance, and with that noise removed a normal-approximation half-width of 2.041 points would remain, wider than the 2.0-point margin (for session leakage the inner share is 97.1 percent and the half-width floor 0.167); this is a projection from the measured variance parts, not a run.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-2/endpoints.json#/inner_noise/duplicate_leakage_vote_minus_rows/inner_share_of_var",
+    "results/amendment-2/endpoints.json#/inner_noise/duplicate_leakage_vote_minus_rows/half_width_floor_normal",
+    "results/amendment-2/endpoints.json#/inner_noise/session_leakage_session_minus_vote/inner_share_of_var",
+    "results/amendment-2/endpoints.json#/inner_noise/session_leakage_session_minus_vote/half_width_floor_normal",
+    "results/amendment-2-validation.json"
+   ],
+   "display_values": [
+    "16.6",
+    "2.041",
+    "2.0",
+    "97.1",
+    "0.167",
+    "about 2.0"
+   ]
+  },
+  {
+   "id": "C34",
+   "text": "The vote-ID test sides hold exactly as many distinct votes per language as the row-copy test sides and the session-ID sides miss by at most 18 votes (English 4,744.3 distinct test votes per split), but the training sides are not matched: the row-copy split trains on 1.22 times as many distinct votes (English 14,410.8 against 11,798.5), so the duplicate-leakage contrast also carries a training-size difference, while the vote-ID and session-ID training sides agree within 2 votes per language.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-2/endpoints.json#/max_unique_vote_mismatch_vs_rows_target",
+    "results/amendment-2/endpoints.json#/sizes_mean_per_split/vote/test_votes/en",
+    "results/amendment-2/endpoints.json#/sizes_mean_per_split/rows/train_votes/en",
+    "results/amendment-2/endpoints.json#/sizes_mean_per_split/vote/train_votes/en",
+    "results/amendment-2/endpoints.json#/sizes_mean_per_split/session/train_votes",
+    "results/amendment-2-validation.json"
+   ],
+   "display_values": [
+    "18",
+    "4,744.3",
+    "1.22",
+    "14,410.8",
+    "11,798.5",
+    "2"
+   ]
+  },
+  {
+   "id": "C35",
+   "text": "A second implementation recomputed both contrasts, their intervals and labels and 122 descriptive values from the 40 world chunks and rejected 9 of 9 planted corruptions; a clean rerun in a fresh environment reproduced the first 50 of 1,000 worlds byte for byte (the audit payloads too, whose gzip containers differ only in the stored write time), the analysis of the original chunks byte for byte, and the post-hoc re-analysis byte for byte.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-2-validation.json#/descriptive_values_compared",
+    "results/amendment-2-validation.json#/corruption_tests",
+    "results/amendment-2-validation.json#/passed",
+    "results/amendment-2-rerun.json#/scope",
+    "results/amendment-2-rerun.json#/amendment_2_endpoints_from_original_chunks/identical",
+    "results/amendment-2-rerun.json#/posthoc_1_endpoints/identical",
+    "results/amendment-2-rerun-addendum.json#/matched_on_content"
+   ],
+   "display_values": [
+    "122",
+    "40",
+    "9",
+    "50",
+    "1,000"
+   ]
+  },
+  {
+   "id": "C36",
+   "text": "The ablation ran in two attempts: the first was stopped after 275 of 1,000 worlds, the resume ran the other 725 with all 15 kept files unchanged, and the run ended with exit code 0.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/amendment-2-run.json#/attempts",
+    "results/amendment-2-run.json#/kept_before_resume",
+    "results/amendment-2-run.json#/exit_code"
+   ],
+   "display_values": [
+    "275",
+    "1,000",
+    "725",
+    "15",
+    "0"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+{"part": "amended", "event": "start", "time": "2026-12-14T22:39:53"}
+{"part": "amended", "event": "end", "returncode": 0, "seconds": 2229.929, "timed_out": false}
+{"part": "analyze", "event": "start", "time": "2026-12-14T23:17:03"}
+{"part": "analyze", "event": "end", "returncode": 0, "seconds": 0.334, "timed_out": false}

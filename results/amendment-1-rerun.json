@@ -1,0 +1,26 @@
+{
+ "label": "clean rerun",
+ "amendment": "AMENDMENT-1.md",
+ "environment": "fresh copy of the files under results/freeze.json and results/freeze-amendment-1.json plus scripts/prepare_data.py and the sealed primary JSONL in results/amendment-1-rerun/work/pkg; new venv from environment/uv.lock with uv sync --frozen --no-cache; PYTHONDONTWRITEBYTECODE=1; slim.parquet rebuilt from the raw shards; 20 tests passed",
+ "commands": [
+  "cd ../../toolkit && PRT_HEAVY_GB=4 python3 -m prt heavy -- ./results/amendment-1-rerun/run_clean.sh"
+ ],
+ "raw_outputs": {
+  "amended_sessions.jsonl": {
+   "original": "3bdd267e497d805566cb5d20783dfeee90d31b5a5958667a875fc18812d4e8ba",
+   "rerun": "3bdd267e497d805566cb5d20783dfeee90d31b5a5958667a875fc18812d4e8ba",
+   "identical": true
+  }
+ },
+ "endpoints_identical": true,
+ "slim_sha256": {
+  "original": "166828cddd1d583b634785ca4575b8caa05493b807fec0a1ba39fdce0049a68d",
+  "rerun": "166828cddd1d583b634785ca4575b8caa05493b807fec0a1ba39fdce0049a68d",
+  "identical": true
+ },
+ "rerun_returncodes": [
+  0,
+  0
+ ],
+ "matched": true
+}

@@ -1,0 +1,200 @@
+{
+ "validator": "validate/validate_posthoc1.py (second implementation; imports nothing from src/ or scripts/)",
+ "label": "post-hoc re-analysis, validated",
+ "inputs": {
+  "results/extension/primary_sessions.jsonl": "77161b988841dda71b348c78d1815d46c6df6a8ccb9af9efdad6c54ee0fb35b2",
+  "results/amendment-1/amended_sessions.jsonl": "3bdd267e497d805566cb5d20783dfeee90d31b5a5958667a875fc18812d4e8ba",
+  "results/posthoc-1/endpoints.json": "f32464e5f1c59222b91deddee02d9eb11aa5c98e6c508de67da487bcfbf84437"
+ },
+ "checks": {
+  "numeric_fields_compared": 84,
+  "problems": [],
+  "hashes_match_run_record": true
+ },
+ "recomputed": {
+  "figure_b4_paired": {
+   "session": {
+    "train_overall_rho0_max_abs_dev_from_50": 7.105427357601002e-15,
+    "train_change_rho1_minus_rho0": {
+     "mean": -5.274858368236186,
+     "p2.5": -7.019011984708423,
+     "p97.5": -3.791605665023505,
+     "sd": 0.8233365137451454,
+     "n": 10000,
+     "share_positive": 0.0
+    },
+    "heldout_change_rho1_minus_rho0": {
+     "mean": 1.481298306049397,
+     "p2.5": -2.434572024506451,
+     "p97.5": 5.287948878056288,
+     "sd": 1.9322539141724686,
+     "n": 10000,
+     "share_positive": 0.7875
+    },
+    "gap_change_rho1_minus_rho0": {
+     "mean": 6.756156674285582,
+     "p2.5": 3.2414331013428885,
+     "p97.5": 10.481700875567983,
+     "sd": 1.8338213168093194,
+     "n": 10000,
+     "share_positive": 0.9999
+    },
+    "train_share_of_gap_shrinkage_ratio_of_means": 0.7807483784845718,
+    "share_worlds_train_drop_exceeds_heldout_move": 0.9538
+   },
+   "rows": {
+    "train_overall_rho0_max_abs_dev_from_50": 0.0,
+    "train_change_rho1_minus_rho0": {
+     "mean": -5.028274543866823,
+     "p2.5": -7.0051045960675795,
+     "p97.5": -3.3165460340509405,
+     "sd": 0.9450874714654172,
+     "n": 10000,
+     "share_positive": 0.0
+    },
+    "heldout_change_rho1_minus_rho0": {
+     "mean": -0.5539242653122113,
+     "p2.5": -4.589227861346784,
+     "p97.5": 2.969331781310219,
+     "sd": 1.9342005639409563,
+     "n": 10000,
+     "share_positive": 0.4052
+    },
+    "gap_change_rho1_minus_rho0": {
+     "mean": 4.474350278554612,
+     "p2.5": 1.0911711477685617,
+     "p97.5": 7.816930239555328,
+     "sd": 1.694330093445015,
+     "n": 10000,
+     "share_positive": 0.9947
+    },
+    "train_share_of_gap_shrinkage_ratio_of_means": 1.123799933136024,
+    "share_worlds_train_drop_exceeds_heldout_move": 0.9892
+   },
+   "heldout_overall_session_minus_rows": {
+    "rho=0.0": {
+     "mean": -3.8264935211899,
+     "p2.5": -7.747072326739732,
+     "p97.5": -0.09648765420263644,
+     "sd": 1.955333190605872,
+     "n": 10000,
+     "share_positive": 0.0219
+    },
+    "rho=1.0": {
+     "mean": -1.7912709498282915,
+     "p2.5": -3.8843877676359733,
+     "p97.5": 0.25117709039879826,
+     "sd": 1.0536910941678619,
+     "n": 10000,
+     "share_positive": 0.0425
+    }
+   },
+   "rho0_gap_session_minus_rows": {
+    "mean": -3.8264935211899,
+    "p2.5": -7.747072326739732,
+    "p97.5": -0.09648765420263644,
+    "sd": 1.955333190605872,
+    "n": 10000,
+    "share_positive": 0.0219
+   }
+  },
+  "G_decomposition": {
+   "worlds": 2000,
+   "seeds": [
+    20000000,
+    20001999
+   ],
+   "G16_same_worlds": {
+    "mean": 7.376335226099583,
+    "p2.5": 2.42087403582643,
+    "p97.5": 12.46220934415166,
+    "sd": 2.6173431604802087,
+    "n": 2000,
+    "share_positive": 0.9985
+   },
+   "G192_same_worlds": {
+    "mean": 7.304229721820726,
+    "p2.5": 2.8029307478621646,
+    "p97.5": 11.022396796623665,
+    "sd": 2.1727678179994294,
+    "n": 2000,
+    "share_positive": 1.0
+   },
+   "cov_G16_G192": 4.525222144924589,
+   "cov_half_a_half_b": 4.4805002251989725,
+   "var_G16": 6.850485219712528,
+   "outer_share_of_var_G16": 0.6605695800792465,
+   "outer_share_of_var_G16_from_halves": 0.6540412951050774,
+   "split_variance_per_split": 37.204209196607025,
+   "outer_sd": 2.127256953196907,
+   "sealed_interval_width_10000_worlds": 10.123284431498824,
+   "outer_only_width_normal": 8.338847256531876
+  }
+ },
+ "corruption_tests": [
+  {
+   "name": "swap two primary worlds",
+   "kind": "reorder",
+   "rejected": true,
+   "first_problem": "primary seeds are not contiguous from 20,000,000 in file order"
+  },
+  {
+   "name": "swap first and last amended worlds",
+   "kind": "reorder",
+   "rejected": true,
+   "first_problem": "amended seeds are not contiguous from 20,000,000 in file order"
+  },
+  {
+   "name": "raise one held-out overall score by 25 points",
+   "kind": "score change",
+   "rejected": true,
+   "first_problem": "/figure_b4_paired/session/heldout_change_rho1_minus_rho0/mean: 1.481 reported, 1.483798 recomputed"
+  },
+  {
+   "name": "lower one copy-rule train score by 20 points",
+   "kind": "score change",
+   "rejected": true,
+   "first_problem": "/figure_b4_paired/rows/train_change_rho1_minus_rho0/mean: -5.028 reported, -5.030275 recomputed"
+  },
+  {
+   "name": "lower one world's half-split scores by 30 points",
+   "kind": "score change",
+   "rejected": true,
+   "first_problem": "/G_decomposition/cov_half_a_half_b: 4.4805 reported, 4.449231 recomputed"
+  },
+  {
+   "name": "drop the last primary world",
+   "kind": "membership change",
+   "rejected": true,
+   "first_problem": "primary has 9999 worlds, expected 10000"
+  },
+  {
+   "name": "duplicate an amended world at the end",
+   "kind": "membership change",
+   "rejected": true,
+   "first_problem": "amended has 2001 worlds, expected 2000"
+  },
+  {
+   "name": "swap the session and copy rule labels in 3,000 worlds",
+   "kind": "label flip",
+   "rejected": true,
+   "first_problem": "/figure_b4_paired/session/train_change_rho1_minus_rho0/mean: -5.275 reported, -5.195495 recomputed"
+  },
+  {
+   "name": "swap the rho 0 and rho 1 labels in 2,000 worlds",
+   "kind": "label flip",
+   "rejected": true,
+   "first_problem": "/figure_b4_paired/session/train_overall_rho0_max_abs_dev_from_50: 7.105427357601002e-15 reported, 8.456403 recomputed"
+  },
+  {
+   "name": "reported held-out change off by 1 point",
+   "kind": "score change",
+   "rejected": true,
+   "first_problem": "/figure_b4_paired/session/heldout_change_rho1_minus_rho0/mean: 2.481 reported, 1.481298 recomputed"
+  }
+ ],
+ "not_covered": [
+  "split_sizes (replays the primary split streams on the raw votes; the AMENDMENT-2 experiment-level check recounts test sizes from stored test rows for 100 worlds instead)"
+ ],
+ "passed": true
+}

@@ -1,0 +1,12 @@
+{"part": "control", "event": "start", "time": "2026-12-09T14:14:57"}
+{"part": "control", "event": "end", "returncode": 0, "seconds": 40.284, "timed_out": false}
+{"part": "primary_sessions", "event": "start", "time": "2026-12-09T14:15:38"}
+{"part": "primary_sessions", "event": "end", "returncode": 0, "seconds": 1712.283, "timed_out": false}
+{"part": "secondary_votes", "event": "start", "time": "2026-12-09T14:44:10"}
+{"part": "secondary_votes", "event": "end", "returncode": 0, "seconds": 407.894, "timed_out": false}
+{"part": "secondary_time", "event": "start", "time": "2026-12-09T14:50:58"}
+{"part": "secondary_time", "event": "end", "returncode": 0, "seconds": 82.433, "timed_out": false}
+{"part": "secondary_untouched", "event": "start", "time": "2026-12-09T14:52:20"}
+{"part": "secondary_untouched", "event": "end", "returncode": 0, "seconds": 416.596, "timed_out": false}
+{"part": "analyze", "event": "start", "time": "2026-12-09T14:59:17"}
+{"part": "analyze", "event": "end", "returncode": 0, "seconds": 3.097, "timed_out": false}

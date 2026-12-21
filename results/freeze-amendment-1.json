@@ -1,0 +1,13 @@
+{
+ "label": "amendment-1",
+ "sealed_at": "2026-12-14T22:39:46+0530",
+ "files": {
+  "AMENDMENT-1.md": "21a90a7bc57c6c64749c8cd358870c87b1c36ed00509f28ae4353e4839060835",
+  "environment/pyproject.toml": "abc2c3c750f901149a7a38c87756effcb7b56cb87fa0eb7108d1fd04c4051581",
+  "environment/uv.lock": "09ca72d814c3a2c8ed1af83274b6da050b5959c793e9047c57477528b327a31c",
+  "scripts/analyze_amendment.py": "8004fe2f65479deb2fd6a7cc6b8f9da03e2407a43700cf4d5ea01cbead28b17c",
+  "scripts/run_amendment.py": "e2bd8cbc10e510a3362b0db43cb858ba94d4f6b802e0060f79d7063567f0b77d",
+  "src/maxlot/amendment.py": "a3b83014475460879bc20dbdb94141123f5d1821f7737f5629a3ef80198cd552",
+  "tests/test_amendment.py": "4380e71dd8d1f115d7aee284d0559dc876c40f08262da2683f57393ffcdda4f9"
+ }
+}

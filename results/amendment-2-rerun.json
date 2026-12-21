@@ -1,0 +1,55 @@
+{
+ "label": "clean rerun",
+ "amendment": "AMENDMENT-2.md (and the posthoc-1 re-analysis)",
+ "environment": "fresh copy of the files under results/freeze.json, freeze-amendment-1.json and freeze-amendment-2.json plus scripts/, tests/ and the two sealed per-world JSONL inputs of posthoc-1, in results/amendment-2-rerun/work/pkg (outside environment/); new venv from environment/uv.lock with uv sync --frozen --no-cache; UV_NO_CACHE=1, PYTHONDONTWRITEBYTECODE=1, PYTHONHASHSEED=0; slim.parquet rebuilt from the raw shards; venv and work copy deleted afterwards",
+ "commands": [
+  "cd ../../toolkit && PRT_HEAVY_GB=3 python3 -m prt heavy -- ./results/amendment-2-rerun/run_clean.sh"
+ ],
+ "tests_passed": 26,
+ "slim_sha256": {
+  "original": "166828cddd1d583b634785ca4575b8caa05493b807fec0a1ba39fdce0049a68d",
+  "rerun": "166828cddd1d583b634785ca4575b8caa05493b807fec0a1ba39fdce0049a68d",
+  "identical": true
+ },
+ "scope": {
+  "amendment_2_worlds": "the first 50 of 1,000 worlds (seeds 20,000,000 to 20000049), 2 world chunks and 2 audit chunks, run by the copy's sealed run_amendment2.part_amended with the world count lowered (results/amendment-2-rerun/subset_driver.py); the other worlds were not rerun to fit the stage time box",
+  "amendment_2_analysis": "the copy's sealed analyze_amendment2.analyze on a copy of the original 1,000 chunks",
+  "posthoc_1": "scripts/posthoc_ruling1.py in the copy"
+ },
+ "raw_outputs": {
+  "results/amendment-2/worlds/chunk-000.jsonl": {
+   "original": "0aa31e13e1fee59697522e3b2c4a4768120754ba399cb2545f4b145694c6c488",
+   "rerun": "0aa31e13e1fee59697522e3b2c4a4768120754ba399cb2545f4b145694c6c488",
+   "identical": true
+  },
+  "results/amendment-2/audit/chunk-000.jsonl.gz": {
+   "original": "c0a5ecc004cf262c4f28237da2b62890e271fc86088ec539719eda6c2bfede53",
+   "rerun": "07e96c699fc04b53607bac94d693bbef60eaf4c3f4a34f9ba62c85e52c9492a6",
+   "identical": false
+  },
+  "results/amendment-2/worlds/chunk-001.jsonl": {
+   "original": "dbc68622002ba0cbd521c2da441df52e1dfbcd38d64a9e46fe663af24696a80f",
+   "rerun": "dbc68622002ba0cbd521c2da441df52e1dfbcd38d64a9e46fe663af24696a80f",
+   "identical": true
+  },
+  "results/amendment-2/audit/chunk-001.jsonl.gz": {
+   "original": "65a4079ad32521cf10f18ae1dad36dea0d9c1e44753368a0663dc8a60a7a69a5",
+   "rerun": "77f68e0a495ee1b3d7e5e90bdaa2d544ddac1da66b5b50450774c98365acebc5",
+   "identical": false
+  }
+ },
+ "unexpected_rerun_chunks": [],
+ "amendment_2_endpoints_from_original_chunks": {
+  "original": "292487577dc0073af7282a07dfd8744cbc9d90aa7c4f76f45b75c5427da84e00",
+  "rerun": "292487577dc0073af7282a07dfd8744cbc9d90aa7c4f76f45b75c5427da84e00",
+  "identical": true
+ },
+ "posthoc_1_endpoints": {
+  "original": "f32464e5f1c59222b91deddee02d9eb11aa5c98e6c508de67da487bcfbf84437",
+  "rerun": "f32464e5f1c59222b91deddee02d9eb11aa5c98e6c508de67da487bcfbf84437",
+  "identical": true
+ },
+ "driver_max_rss_bytes": 402325504,
+ "rerun_done": true,
+ "matched": false
+}

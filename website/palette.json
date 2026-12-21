@@ -1,0 +1,232 @@
+{
+ "pairs": [
+  {
+   "name": "light body text on bg",
+   "fg": "#111418",
+   "bg": "#f9fafc",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on bg",
+   "fg": "#565b63",
+   "bg": "#f9fafc",
+   "kind": "text"
+  },
+  {
+   "name": "light accent link and series on bg",
+   "fg": "#1f4e8c",
+   "bg": "#f9fafc",
+   "kind": "text"
+  },
+  {
+   "name": "light ochre series label on bg",
+   "fg": "#80570d",
+   "bg": "#f9fafc",
+   "kind": "text"
+  },
+  {
+   "name": "light body text on surface",
+   "fg": "#111418",
+   "bg": "#f1f4f7",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on surface",
+   "fg": "#565b63",
+   "bg": "#f1f4f7",
+   "kind": "text"
+  },
+  {
+   "name": "light accent link and series on surface",
+   "fg": "#1f4e8c",
+   "bg": "#f1f4f7",
+   "kind": "text"
+  },
+  {
+   "name": "light ochre series label on surface",
+   "fg": "#80570d",
+   "bg": "#f1f4f7",
+   "kind": "text"
+  },
+  {
+   "name": "light primary button label",
+   "fg": "#f9fafc",
+   "bg": "#1f4e8c",
+   "kind": "text"
+  },
+  {
+   "name": "light focus ring on ground",
+   "fg": "#1f4e8c",
+   "bg": "#f9fafc",
+   "kind": "ui"
+  },
+  {
+   "name": "light explorer band text on inv_bg",
+   "fg": "#e9edf3",
+   "bg": "#161b24",
+   "kind": "text"
+  },
+  {
+   "name": "light explorer band muted on inv_bg",
+   "fg": "#a0a7b3",
+   "bg": "#161b24",
+   "kind": "text"
+  },
+  {
+   "name": "light explorer band accent on inv_bg",
+   "fg": "#75aefb",
+   "bg": "#161b24",
+   "kind": "text"
+  },
+  {
+   "name": "light explorer band ochre on inv_bg",
+   "fg": "#e4bf8d",
+   "bg": "#161b24",
+   "kind": "text"
+  },
+  {
+   "name": "light explorer band text on inv_surface",
+   "fg": "#e9edf3",
+   "bg": "#1f2632",
+   "kind": "text"
+  },
+  {
+   "name": "light explorer band muted on inv_surface",
+   "fg": "#a0a7b3",
+   "bg": "#1f2632",
+   "kind": "text"
+  },
+  {
+   "name": "light explorer band accent on inv_surface",
+   "fg": "#75aefb",
+   "bg": "#1f2632",
+   "kind": "text"
+  },
+  {
+   "name": "light explorer band ochre on inv_surface",
+   "fg": "#e4bf8d",
+   "bg": "#1f2632",
+   "kind": "text"
+  },
+  {
+   "name": "light explorer band button label",
+   "fg": "#111418",
+   "bg": "#75aefb",
+   "kind": "text"
+  },
+  {
+   "name": "dark body text on bg",
+   "fg": "#e9edf3",
+   "bg": "#11151d",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on bg",
+   "fg": "#a0a7b3",
+   "bg": "#11151d",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent link and series on bg",
+   "fg": "#75aefb",
+   "bg": "#11151d",
+   "kind": "text"
+  },
+  {
+   "name": "dark ochre series label on bg",
+   "fg": "#e4bf8d",
+   "bg": "#11151d",
+   "kind": "text"
+  },
+  {
+   "name": "dark body text on surface",
+   "fg": "#e9edf3",
+   "bg": "#1a202b",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on surface",
+   "fg": "#a0a7b3",
+   "bg": "#1a202b",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent link and series on surface",
+   "fg": "#75aefb",
+   "bg": "#1a202b",
+   "kind": "text"
+  },
+  {
+   "name": "dark ochre series label on surface",
+   "fg": "#e4bf8d",
+   "bg": "#1a202b",
+   "kind": "text"
+  },
+  {
+   "name": "dark primary button label",
+   "fg": "#111418",
+   "bg": "#75aefb",
+   "kind": "text"
+  },
+  {
+   "name": "dark focus ring on ground",
+   "fg": "#75aefb",
+   "bg": "#11151d",
+   "kind": "ui"
+  },
+  {
+   "name": "dark explorer band text on inv_bg",
+   "fg": "#e9edf3",
+   "bg": "#1d2430",
+   "kind": "text"
+  },
+  {
+   "name": "dark explorer band muted on inv_bg",
+   "fg": "#aab1bd",
+   "bg": "#1d2430",
+   "kind": "text"
+  },
+  {
+   "name": "dark explorer band accent on inv_bg",
+   "fg": "#a4c9fc",
+   "bg": "#1d2430",
+   "kind": "text"
+  },
+  {
+   "name": "dark explorer band ochre on inv_bg",
+   "fg": "#e4bf8d",
+   "bg": "#1d2430",
+   "kind": "text"
+  },
+  {
+   "name": "dark explorer band text on inv_surface",
+   "fg": "#e9edf3",
+   "bg": "#27303e",
+   "kind": "text"
+  },
+  {
+   "name": "dark explorer band muted on inv_surface",
+   "fg": "#aab1bd",
+   "bg": "#27303e",
+   "kind": "text"
+  },
+  {
+   "name": "dark explorer band accent on inv_surface",
+   "fg": "#a4c9fc",
+   "bg": "#27303e",
+   "kind": "text"
+  },
+  {
+   "name": "dark explorer band ochre on inv_surface",
+   "fg": "#e4bf8d",
+   "bg": "#27303e",
+   "kind": "text"
+  },
+  {
+   "name": "dark explorer band button label",
+   "fg": "#111418",
+   "bg": "#a4c9fc",
+   "kind": "text"
+  }
+ ]
+}

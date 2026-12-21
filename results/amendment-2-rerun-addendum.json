@@ -1,0 +1,52 @@
+{
+ "label": "addendum to results/amendment-2-rerun.json (that record is kept unedited)",
+ "reason": "the first record compared the audit .jsonl.gz containers byte for byte; gzip stores the write time in header bytes 4 to 7, so two runs of the same code cannot give identical containers",
+ "files": {
+  "results/amendment-2/audit/chunk-000.jsonl.gz": {
+   "sizes_bytes": [
+    3005380,
+    3005380
+   ],
+   "differing_byte_offsets": [
+    4,
+    5,
+    6
+   ],
+   "only_gzip_header_mtime_differs": true,
+   "gzip_mtime": {
+    "original": "2026-12-15T09:53:20+0530",
+    "rerun": "2026-12-16T12:39:36+0530"
+   },
+   "payload_sha256": {
+    "original": "7417dfcf0796adc5cbd59d0189d77865624b93b6978fb05a5582310ca935da7a",
+    "rerun": "7417dfcf0796adc5cbd59d0189d77865624b93b6978fb05a5582310ca935da7a"
+   },
+   "payload_identical": true
+  },
+  "results/amendment-2/audit/chunk-001.jsonl.gz": {
+   "sizes_bytes": [
+    3003010,
+    3003010
+   ],
+   "differing_byte_offsets": [
+    4,
+    5,
+    6
+   ],
+   "only_gzip_header_mtime_differs": true,
+   "gzip_mtime": {
+    "original": "2026-12-15T09:54:03+0530",
+    "rerun": "2026-12-16T12:41:14+0530"
+   },
+   "payload_sha256": {
+    "original": "a11c0159d96f225cbe8382f4dee7193c303ce4fdbe9e96a2faee8f0e7cac034e",
+    "rerun": "a11c0159d96f225cbe8382f4dee7193c303ce4fdbe9e96a2faee8f0e7cac034e"
+   },
+   "payload_identical": true
+  }
+ },
+ "world_chunks_identical": true,
+ "all_payloads_identical": true,
+ "reading": "matched on content: world chunks byte for byte, audit payloads byte for byte, the two audit containers differ only in the gzip MTIME field; analysis and posthoc-1 endpoints byte for byte",
+ "matched_on_content": true
+}

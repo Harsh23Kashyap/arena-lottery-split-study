@@ -1,0 +1,135 @@
+{
+  "scope": "Public packaging, controls/export validation only. Original scientific pins/data unchanged. Historical screenshots excluded.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "received_sha256": null,
+      "release_sha256": "13826d4dcc48370230ca2f77ba3194eaebbf9219b44762a1030f58c91c0611ba"
+    },
+    {
+      "path": "PUBLICATION_NOTES.md",
+      "received_sha256": null,
+      "release_sha256": "50c81aa719a92ec66035481617fdbdc27a553da519fc01bceb76ca66a665af59"
+    },
+    {
+      "path": "README.md",
+      "received_sha256": "79414682d339587ede0056e662fbbae34421f7c015813b2cfe0b2a767d89fc3a",
+      "release_sha256": "ca6a6fbcbcbf10af46ecad069040cd682db44133f20bc7e8a97151346ee72804"
+    },
+    {
+      "path": "SEALED_TEXT_PROVENANCE.json",
+      "received_sha256": null,
+      "release_sha256": "ced4dbe36429779d3a06bb6e2bdfe3a5ac51539d82a39144d408ccd860ecba24"
+    },
+    {
+      "path": "results/rerun/work/pkg/results/extension/control-heldout.jsonl",
+      "received_sha256": null,
+      "release_sha256": "a3c533d75613dae0df2d526020d88e89b044cb4a6d23942fff2cb4b1360a6408"
+    },
+    {
+      "path": "results/rerun/work/pkg/results/extension/control-weights.jsonl",
+      "received_sha256": null,
+      "release_sha256": "75e369017ba156cc1f37e0979cce231e5d93498e71413e6cd3dd1d455b38b061"
+    },
+    {
+      "path": "results/rerun/work/pkg/results/extension/primary_sessions.jsonl",
+      "received_sha256": null,
+      "release_sha256": "77161b988841dda71b348c78d1815d46c6df6a8ccb9af9efdad6c54ee0fb35b2"
+    },
+    {
+      "path": "results/rerun/work/pkg/results/extension/progress.jsonl",
+      "received_sha256": null,
+      "release_sha256": "dad9d37e31adf7d2cc4ae535c365bf77eab5f73f86e8c128f98e9cc28b45749f"
+    },
+    {
+      "path": "results/rerun/work/pkg/results/extension/secondary_time.jsonl",
+      "received_sha256": null,
+      "release_sha256": "c3a9a7974993db6ac04c7fa68e47423c82b5dcb791b21d2a747849a051bd0bc9"
+    },
+    {
+      "path": "results/rerun/work/pkg/results/extension/secondary_untouched.jsonl",
+      "received_sha256": null,
+      "release_sha256": "d7a8f5578a4498142906863b1c6f893ca867dbbb07bcec3d1c6dea696df9b1d0"
+    },
+    {
+      "path": "results/rerun/work/pkg/results/extension/secondary_votes.jsonl",
+      "received_sha256": null,
+      "release_sha256": "b572caa9527e48024ed5223964a3ed50b4370a3c191b668276cdf7a75adf6155"
+    },
+    {
+      "path": "validate/check_public_replay.py",
+      "received_sha256": null,
+      "release_sha256": "deac2bf504bd8ac4697bcde62fbdfbb7746466d7f73db41c6dfdc1b2d1e5a6a2"
+    },
+    {
+      "path": "website/dist/index.html",
+      "received_sha256": "2a754bc036a4e2420084ed590d4d80d0a53c0c83e962b05111c18a8a85fd0d7a",
+      "release_sha256": "567d5a03ef157295f2856ccf0c2a025f91a153d2dc6e83e411a03b4dc17bb08e"
+    },
+    {
+      "path": "website/dist/licenses/Lucide-ISC-MIT.txt",
+      "received_sha256": null,
+      "release_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "path": "website/dist/licenses/geist-OFL.txt",
+      "received_sha256": null,
+      "release_sha256": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f"
+    },
+    {
+      "path": "website/dist/licenses/geist-mono-OFL.txt",
+      "received_sha256": null,
+      "release_sha256": "cc815ed4fc045f0e991abb10395b7932bd028c6a067deb13316d6002105074e6"
+    },
+    {
+      "path": "website/dist/static/explorer-CUJGJRLH.js",
+      "received_sha256": null,
+      "release_sha256": "20d2fc88cb33e1ac854f841e003684289f981ea7981fdcd69b6ba3bf4f286271"
+    },
+    {
+      "path": "website/dist/static/main-BGhu4c93.js",
+      "received_sha256": null,
+      "release_sha256": "2dcdf91072e3148bb9ba278c813f9f1346dedcb770869c7d7bde964a172302c6"
+    },
+    {
+      "path": "website/index.html",
+      "received_sha256": "ef1c58c870d470a14a390dbfefba28f03ee798b2e7a5d64c1676858799702af3",
+      "release_sha256": "89f482536e43d72faf14c16025d4e8fd8b5fdcd16f1872b57d79109b301a1602"
+    },
+    {
+      "path": "website/public/licenses/Lucide-ISC-MIT.txt",
+      "received_sha256": null,
+      "release_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "path": "website/public/licenses/geist-OFL.txt",
+      "received_sha256": null,
+      "release_sha256": "71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f"
+    },
+    {
+      "path": "website/public/licenses/geist-mono-OFL.txt",
+      "received_sha256": null,
+      "release_sha256": "cc815ed4fc045f0e991abb10395b7932bd028c6a067deb13316d6002105074e6"
+    },
+    {
+      "path": "website/src/explorer.ts",
+      "received_sha256": "ecb483a32d11716c09e2b2cd5bcf505b58f350bfe40e0deae37464c94f438fcb",
+      "release_sha256": "2d6185dc4ac1af7635f4a59bdae47ffc2c963ef5b177b076fab289f3dbb745e4"
+    },
+    {
+      "path": "website/src/playback.ts",
+      "received_sha256": "dcfbc32a59b8dc78b98b16b579c79cd3131e1e980ee022b8f95a3d493793a668",
+      "release_sha256": "793fc6d172c74f87ffdec9a26b11ff34dab0ea1eb3767e4c6ee34d276219748d"
+    },
+    {
+      "path": "website/tools/check_export.py",
+      "received_sha256": "2ae83a7718269c83298c0a7e5ef4cbf20c4f9c1268bd7d4fc82deef99a93a10e",
+      "release_sha256": "fa8ce0e7dec9ea25e7de24c8faa5e27d8163d438d6df481906dd18c05b4ad41b"
+    },
+    {
+      "path": "website/vite.config.ts",
+      "received_sha256": "37193236d4d04a715131835c7f84fd75cbca915c8cd4514a2dd43d3a4f90b7ab",
+      "release_sha256": "59ea365847de3ad96c5b6d2ff4ed9d8f863f117299533b1c9becc1c42fd047f3"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+ "paper": {
+  "title": "Robust AI Evaluation through Maximal Lotteries",
+  "version": "ICML 2026 camera-ready, PMLR 306:56796-56827 (also read in full: arXiv:2602.21297v1, 31 pages, sha256 4b6b0a7253831c7cdda48f65c7c2c2554bff0930b4249a45fb7962c9aded8b85)",
+  "url": "https://proceedings.mlr.press/v306/khalaf26a.html",
+  "pdf_sha256": "d2ef960fff2618df8e3407fd9163d5ecc3dc7d1166641c39cf2c019d0f102e74"
+ },
+ "pages_total": 32,
+ "pages_read": 32,
+ "figures_total": 19,
+ "figures_inspected": [
+  "Figure 1",
+  "Figure 2",
+  "Figure 3",
+  "Figure 4",
+  "Figure B.1",
+  "Figure B.2",
+  "Figure B.3",
+  "Figure B.4",
+  "Figure B.5",
+  "Figure B.6",
+  "Figure B.7",
+  "Figure B.8",
+  "Figure B.9",
+  "Figure B.10",
+  "Figure B.11",
+  "Figure B.12",
+  "Figure B.13",
+  "Figure B.14",
+  "Figure B.15"
+ ],
+ "tables_read": [
+  "Table 1",
+  "Table B.1",
+  "Table B.2",
+  "Table B.3",
+  "Table B.4",
+  "Table B.5",
+  "Table B.6",
+  "Table B.7",
+  "Table B.8"
+ ],
+ "code": {
+  "repo": "https://github.com/hskhalaf/Robust-AI-Evaluation-through-Maximal-Lotteries",
+  "commit": "451dbd5cb54a370585dc64ceff75ec03b068e06b",
+  "license": "none (no LICENSE file at this commit); private use only",
+  "files_read": [
+   {
+    "path": "lmarena/lmarena.ipynb",
+    "lines": 538
+   },
+   {
+    "path": "lmarena/cost/cost.ipynb",
+    "lines": 1339
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "humaine/humaine.ipynb",
+   "reason": "HUMAINE experiment is not the component reproduced; 872 code lines"
+  },
+  {
+   "path": "searcharena/search.ipynb",
+   "reason": "backup dataset only; read if the LMArena component fails a later gate; 508 code lines"
+  },
+  {
+   "path": "**/*.pdf",
+   "reason": "rendered plot outputs, compared visually with the paper figures instead"
+  }
+ ],
+ "open_questions": [
+  "Held-out split resamples votes with replacement before the 80/20 split; a replication of that logic predicts about 55% of test rows duplicate a training vote (not yet run on data).",
+  "How much of the 6 to 2 point train-test gap reduction comes from the train win rate falling rather than the test win rate rising.",
+  "cost.ipynb counts tie and both_bad votes (37,286 of 135,634 rows in the release) as wins for model_b; affects Figure 1, Figure B.2, Figure B.3 and Table B.2.",
+  "Reversal-rate code weights groups by pair-specific counts and allows k = k'; the text uses w-hat and k != k'.",
+  "Appendix Tables B.3 to B.7 report the maximal lottery's overall win rate as 0.50 or 0.49 under a held-out title.",
+  "Figure B.14 reuses the Figure B.9 image in both versions.",
+  "Table 1 code is not in the repository at the latest commit.",
+  "Share of votes that come from sessions with more than one vote (evaluation_order goes up to 28)."
+ ]
+}

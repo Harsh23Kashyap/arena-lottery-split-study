@@ -1,0 +1,102 @@
+{
+ "validator": "validate/validate_amendment2.py experiment (second implementation; imports nothing from src/ or scripts/)",
+ "scope": "experiment-level check of AMENDMENT-2 on the 100 audited worlds (seeds 20,000,000 to 20,000,099), first inner split of each arm; the contrasts are checked separately once the run ends",
+ "inputs": {
+  "results/amendment-2/audit/chunk-000.jsonl.gz": "c0a5ecc004cf262c4f28237da2b62890e271fc86088ec539719eda6c2bfede53",
+  "results/amendment-2/audit/chunk-001.jsonl.gz": "65a4079ad32521cf10f18ae1dad36dea0d9c1e44753368a0663dc8a60a7a69a5",
+  "results/amendment-2/audit/chunk-002.jsonl.gz": "cd9e3f0726a4cc6c5a3bc1655bf91182a012213e695a0b063bf0a736430532d6",
+  "results/amendment-2/audit/chunk-003.jsonl.gz": "8b6f08d7ebcff9ddf181d57b5760c4c81e6a82fe9eb5a327084a6f375650108b",
+  "slim.parquet (cache)": "166828cddd1d583b634785ca4575b8caa05493b807fec0a1ba39fdce0049a68d"
+ },
+ "worlds_checked": 100,
+ "arms": [
+  "rows",
+  "vote",
+  "session"
+ ],
+ "metric_note": "held-out win rates recomputed with the released pipeline's smoothing, denominator w_ij + w_ji + 2 (alpha = 1); the stored values match to the tolerance below",
+ "tolerance_win_rate": 1e-09,
+ "checks": [
+  "audit seeds 20,000,000 to 20,000,099 in order, 4 chunks of 25",
+  "every world a resample of whole sessions (all rows of a drawn session, equal counts)",
+  "test rows inside the world, copies on test at most the world's copies",
+  "sha256 of sorted evaluation_session_id strings on each side recomputed for 3 arms",
+  "train and test session counts, shared sessions and shared votes recomputed",
+  "vote-ID: 0 shared votes and every test vote carries all its copies",
+  "session-ID: 0 shared sessions and 0 shared votes",
+  "row-copy: test copies per language equal n minus int(0.8 n)",
+  "distinct test votes per language: vote-ID equals row-copy; session-ID within the run's recorded largest miss",
+  "held-out win rates of the stored rho 0 and rho 0.4 lotteries recomputed from the raw votes (5 values each)",
+  "rho 0 lottery: overall train win rate 50 on the train side (identity of Definition 2, ties lottery to label)"
+ ],
+ "recomputed": {
+  "held_out_win_rate_vectors": 600,
+  "session_digests": 600,
+  "shared_sessions_by_arm_world0": {
+   "rows": 3843,
+   "vote": 621,
+   "session": 0
+  },
+  "shared_votes_by_arm_world0": {
+   "rows": 3677,
+   "vote": 0,
+   "session": 0
+  },
+  "session_id_distinct_vote_miss_first_split": {
+   "max": 11,
+   "worlds_with_miss": 100
+  }
+ },
+ "problems": [],
+ "corruption_tests": [
+  {
+   "name": "swap two audited worlds",
+   "kind": "reorder",
+   "rejected": true,
+   "first_problem": "audit seeds are not 20,000,000 to 20,000,099 in order (100 records)"
+  },
+  {
+   "name": "raise a stored held-out win rate by 0.5 points",
+   "kind": "score change",
+   "rejected": true,
+   "first_problem": "seed 20000010 session rho=0.4: held-out win rate off by 0.5 after recomputation from votes"
+  },
+  {
+   "name": "move one train vote into the session-ID test side",
+   "kind": "membership change",
+   "rejected": true,
+   "first_problem": "seed 20000020 session: n_test_sessions 6207 stored, 6208 recomputed"
+  },
+  {
+   "name": "drop one vote from the vote-ID test side",
+   "kind": "membership change",
+   "rejected": true,
+   "first_problem": "seed 20000030 vote: n_test_sessions 6580 stored, 6579 recomputed"
+  },
+  {
+   "name": "swap the row-copy and vote-ID arm labels",
+   "kind": "label flip",
+   "rejected": true,
+   "first_problem": "seed 20000040 rows en: 7474 test copies, expected 5226"
+  },
+  {
+   "name": "swap the rho 0 and rho 0.4 lottery labels",
+   "kind": "label flip",
+   "rejected": true,
+   "first_problem": "seed 20000050 vote: the rho 0 lottery's overall train win rate is 47.087669, not 50"
+  },
+  {
+   "name": "move 0.2 lottery mass without rescoring",
+   "kind": "score change",
+   "rejected": true,
+   "first_problem": "seed 20000060 rows: the rho 0 lottery's overall train win rate is 46.981496, not 50"
+  },
+  {
+   "name": "replace the session-ID train digest",
+   "kind": "membership change",
+   "rejected": true,
+   "first_problem": "seed 20000070 session: train_session_sha256 675430998bdd193be2a23e6cbb9efaa3507faec61060a694a5d0fb3646564416 stored, 6b3d0e841a5bb1ada8c2f7ed7e4791426b8d8b983cde8c8e43ffbb2cdd0e4373 recomputed"
+  }
+ ],
+ "passed": true
+}

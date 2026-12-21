@@ -1,0 +1,24 @@
+{
+  "original_seals_preserved": true,
+  "public_redacted_copies": [
+    {
+      "path": "AMENDMENT-1.md",
+      "original_sha256": "21a90a7bc57c6c64749c8cd358870c87b1c36ed00509f28ae4353e4839060835",
+      "public_sha256": "c946137a2821517d324fd12a394d06c31786319551875f2acffb0c610dc12539",
+      "scope": "Inherited public copy redacts command workspace paths; original private sealed text unchanged. Public copy is not byte-identical to sealed original."
+    },
+    {
+      "path": "AMENDMENT-2.md",
+      "original_sha256": "ca546348d3b051ace974ae67132bc64dad1c73b50a2ef44309cb76c295f4f057",
+      "public_sha256": "d7d699505d49e6aa3687568952866fe2edf57f1222d4f5678baa1e5f3cf57000",
+      "scope": "Inherited public copy redacts command workspace paths; original private sealed text unchanged. Public copy is not byte-identical to sealed original."
+    },
+    {
+      "path": "PROTOCOL.md",
+      "original_sha256": "ae733a51b0bffe331f67675ac3b368c77fef5d5a45abe3601c8cb0b0b8c4de0b",
+      "public_sha256": "eb22daabfdea0ac959ba11352451980749848f80a846cc90d7785591dcbd6c6e",
+      "scope": "Inherited public copy redacts command workspace paths; original private sealed text unchanged. Public copy is not byte-identical to sealed original."
+    }
+  ],
+  "full_original_freeze_gate": "Requires original sealed protocol texts; the public redacted copies do not satisfy their original hashes. Public saved-output replay and website build are separate checks."
+}

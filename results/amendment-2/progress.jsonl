@@ -1,0 +1,5 @@
+{"part": "amended", "attempt": 1, "event": "start", "time": "2026-12-15T09:52:37"}
+{"part": "amended", "attempt": 1, "event": "start", "time": "2026-12-16T11:48:31"}
+{"part": "amended", "attempt": 1, "event": "end", "returncode": 0, "seconds": 2512.032, "timed_out": false, "time": "2026-12-16T12:30:23"}
+{"part": "analyze", "attempt": 1, "event": "start", "time": "2026-12-16T12:30:23"}
+{"part": "analyze", "attempt": 1, "event": "end", "returncode": 0, "seconds": 0.707, "timed_out": false, "time": "2026-12-16T12:30:23"}

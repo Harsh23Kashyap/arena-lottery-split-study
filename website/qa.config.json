@@ -1,0 +1,157 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "loadingSelector": "[aria-busy='true']",
+ "storageKeys": [
+  "maxlot-explorer"
+ ],
+ "steps": [
+  {
+   "name": "open the smallest-gain world",
+   "actions": [
+    {
+     "select": [
+      "#world",
+      "4605"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#world-card",
+      "World 4,606 of 10,000"
+     ]
+    },
+    {
+     "visible": "#cmp .cmp__panel--s"
+    }
+   ]
+  },
+  {
+   "name": "switch the histogram to the paper's split",
+   "actions": [
+    {
+     "click": "input[name=rule][value=r]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#hist-h",
+      "the paper's split"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ask for a world that is not saved",
+   "actions": [
+    {
+     "fill": [
+      "#find",
+      "5000"
+     ]
+    },
+    {
+     "click": "#find-go"
+    }
+   ],
+   "expect": [
+    {
+     "visible": ".empty-note"
+    },
+    {
+     "text": [
+      ".empty-note",
+      "not among the saved worlds"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open a saved world by position",
+   "actions": [
+    {
+     "fill": [
+      "#find",
+      "12"
+     ]
+    },
+    {
+     "click": "#find-go"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#world-card",
+      "World 12 of"
+     ]
+    },
+    {
+     "count": [
+      ".empty-note",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "show another saved world",
+   "actions": [
+    {
+     "click": "#another"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#world-card h3"
+    }
+   ]
+  },
+  {
+   "name": "close and reopen the first disclosure",
+   "actions": [
+    {
+     "click": "#methods details summary"
+    },
+    {
+     "click": "#methods details summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#methods details[open] p"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "colorSchemes": [
+  "light",
+  "dark"
+ ],
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 5
+}

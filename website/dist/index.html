@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Maximal lotteries reproduction: held-out sessions on LMArena</title>
+<meta name="description" content="An independent check of maximal lotteries for ranking language models, rerun on LMArena votes with whole voting sessions held out.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maximal lotteries reproduction: held-out sessions on LMArena">
+<meta property="og:description" content="Does the rho 0.4 lottery's worst-language gain hold for sessions it never saw? Rerun across resampled worlds with intervals.">
+<meta property="og:image" content="https://maximal-lotteries-sessions.pages.dev/share.jpg">
+<link rel="canonical" href="https://maximal-lotteries-sessions.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231f4e8c'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Ccircle cx='17.5' cy='6.5' r='4.5'/%3E%3Ccircle cx='6.5' cy='17.5' r='4.5'/%3E%3Crect x='13' y='13' width='9' height='9' rx='1.5'/%3E%3C/svg%3E" type="image/svg+xml">
+<meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151d" media="(prefers-color-scheme: dark)">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="./static/geist-latin-wght-normal-BgDaEnEv.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/system.css">
+<link rel="stylesheet" href="./assets/motion/motion.css">
+<link rel="stylesheet" href="./assets/layout/layout.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="preload" href="./assets/moments/letters-assemble/moment.css" as="style">
+<link rel="modulepreload" href="./assets/moments/moments.js" fetchpriority="low">
+<link rel="modulepreload" href="./assets/moments/lib.js" fetchpriority="low">
+<link rel="modulepreload" href="./assets/moments/letters-assemble/moment.js" fetchpriority="low">
+<script type="module" crossorigin src="./static/main-BGhu4c93.js"></script>
+<link rel="stylesheet" crossorigin href="./static/main-BMc5Hy6k.css">
+</head>
+<body>
+<!-- type: software (site-kind software, kind tech)
+deal: hero centred, nav nav-cards dealt then nav-centre (no photographs for its cards), close close-word,
+footer footer-columns, rhythm dark-band (the explorer), buttons tonal, mark dots, ground sky
+palette: charcoal-room-sage refused (accent 4.3 from a recent registry entry); blue-black-cornflower taken for dark,
+its blue stepped for light; type geist (Geist + Geist Mono), self-hosted
+moments: marquee-row dealt, re-dealt with fits=statement (a perpetual loop breaks the finite-motion rule);
+letters-assemble in #statement -->
+<header class="nav nav--centre">
+<div class="wrap nav__bar">
+<a class="skip-link" href="#top">Skip to content</a>
+<a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Maximal lotteries</a>
+<nav class="nav__links" aria-label="Main">
+<div class="nav__item"><a class="nav__link" href="#paper">Paper</a></div>
+<div class="nav__item"><a class="nav__link" href="#reproduction">Reproduction</a></div>
+<div class="nav__item"><a class="nav__link" href="#extension">Extension</a></div>
+<div class="nav__item"><a class="nav__link" href="#ablation">Ablation</a></div>
+<div class="nav__item"><a class="nav__link" href="#readings">Readings</a></div>
+<div class="nav__item"><a class="nav__link" href="#methods">Methods</a></div>
+</nav>
+<div class="nav__actions">
+<a class="btn btn--primary" href="#explorer">Compare split rules</a>
+</div>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+</div>
+</header>
+<main id="top">
+<section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+<div class="wrap"><div class="hero-text">
+<div class="hero__c">
+<a class="pill" href="#paper"><span>Khalaf et al., ICML 2026</span><span class="muted">See how the lottery works</span></a>
+<h1 id="hero-h">Reproducing maximal lottery rankings</h1>
+<p class="hero__lead" data-enter-media>The paper shows that guarding the lottery against a shift in the language mix lifts the worst prompt language on held-out LMArena votes. We asked whether that holds when whole voting sessions are held out.</p>
+<div class="btn-row"><a class="btn btn--primary" href="#explorer">Compare split rules<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#paper">Read the paper's method</a></div>
+</div>
+<div class="hero__window">
+<div class="ly-piece lot-win" data-ui>
+<div class="lot-win__bar"><svg class="lot-win__dots" viewBox="0 0 46 10" width="46" height="10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#a0a5ac"/><circle cx="23" cy="5" r="5" fill="#a0a5ac"/><circle cx="41" cy="5" r="5" fill="#a0a5ac"/></svg><span>Mean lottery weight per model, 200 resamples of 37,109 votes</span></div>
+<div class="lot-win__body">
+<div class="lot-win__result">
+<p><b>7.3 points</b> worst-language gain with whole sessions held out, 95 percent interval 2.2 to 12.3, 10,000 worlds.</p>
+<p><b>6.6 points</b> with the paper's split on the same worlds, 1.2 to 11.8.</p>
+</div>
+<div class="strip" id="strip" role="img" aria-label="Gemini 2.5 Pro holds 72.97 percent of the maximal lottery at rho 0, 51.86 percent at rho 0.4 and 34.60 percent at rho 1.0; ChatGPT-4o, DeepSeek R1, o3 and Llama 4 Maverick take most of the rest.">
+<div class="strip__row" data-rho="rho=0.0"><span class="strip__rho">ρ 0</span><span class="strip__bar"><span class="seg seg--lead" style="--w:72.970%" title="Gemini 2.5 Pro"><span class="seg__label">Gemini 2.5 Pro 72.97%</span></span><span class="seg seg--b" style="--w:11.530%" title="ChatGPT-4o"></span><span class="seg seg--a" style="--w:10.110%" title="DeepSeek R1"></span><span class="seg seg--b" style="--w:2.730%" title="Llama 4 Maverick (exp.)"></span><span class="seg seg--a" style="--w:2.400%" title="o3"></span><span class="seg seg--b" style="--w:0.120%" title="o4-mini-2025-04-16"></span><span class="seg seg--a" style="--w:0.090%" title="gemini-2.5-flash"></span><span class="seg seg--b" style="--w:0.030%" title="deepseek-v3-0324"></span><span class="seg seg--a" style="--w:0.020%" title="gemini-2.0-flash-001"></span><span class="seg seg--b" style="--w:0.010%" title="mistral-medium-2505"></span></span></div><div class="strip__row" data-rho="rho=0.4"><span class="strip__rho">ρ 0.4</span><span class="strip__bar"><span class="seg seg--lead" style="--w:51.860%" title="Gemini 2.5 Pro"><span class="seg__label">Gemini 2.5 Pro 51.86%</span></span><span class="seg seg--b" style="--w:13.470%" title="DeepSeek R1"></span><span class="seg seg--a" style="--w:11.000%" title="o3"></span><span class="seg seg--b" style="--w:10.650%" title="Llama 4 Maverick (exp.)"></span><span class="seg seg--a" style="--w:10.510%" title="ChatGPT-4o"></span><span class="seg seg--b" style="--w:1.040%" title="gemini-2.5-flash"></span><span class="seg seg--a" style="--w:0.500%" title="qwen3-235b-a22b-no-thinking"></span><span class="seg seg--b" style="--w:0.390%" title="deepseek-v3-0324"></span><span class="seg seg--a" style="--w:0.330%" title="o4-mini-2025-04-16"></span><span class="seg seg--b" style="--w:0.110%" title="claude-opus-4-20250514-thinking-16k"></span><span class="seg seg--a" style="--w:0.090%" title="gemini-2.0-flash-001"></span><span class="seg seg--b" style="--w:0.030%" title="qwen3-30b-a3b"></span><span class="seg seg--a" style="--w:0.010%" title="gemma-3-27b-it"></span><span class="seg seg--b" style="--w:0.010%" title="gpt-4.1-mini-2025-04-14"></span></span></div><div class="strip__row" data-rho="rho=1.0"><span class="strip__rho">ρ 1.0</span><span class="strip__bar"><span class="seg seg--lead" style="--w:34.600%" title="Gemini 2.5 Pro"><span class="seg__label">Gemini 2.5 Pro 34.60%</span></span><span class="seg seg--b" style="--w:16.010%" title="Llama 4 Maverick (exp.)"></span><span class="seg seg--a" style="--w:15.660%" title="o3"></span><span class="seg seg--b" style="--w:12.160%" title="DeepSeek R1"></span><span class="seg seg--a" style="--w:8.330%" title="ChatGPT-4o"></span><span class="seg seg--b" style="--w:5.660%" title="gemini-2.5-flash"></span><span class="seg seg--a" style="--w:2.900%" title="qwen3-235b-a22b-no-thinking"></span><span class="seg seg--b" style="--w:0.780%" title="claude-opus-4-20250514-thinking-16k"></span><span class="seg seg--a" style="--w:0.770%" title="o4-mini-2025-04-16"></span><span class="seg seg--b" style="--w:0.620%" title="gemma-3-27b-it"></span><span class="seg seg--a" style="--w:0.550%" title="deepseek-v3-0324"></span><span class="seg seg--b" style="--w:0.480%" title="claude-sonnet-4-20250514"></span><span class="seg seg--a" style="--w:0.360%" title="claude-opus-4-20250514"></span><span class="seg seg--b" style="--w:0.320%" title="qwen3-30b-a3b"></span><span class="seg seg--a" style="--w:0.300%" title="gemini-2.0-flash-001"></span><span class="seg seg--b" style="--w:0.230%" title="gpt-4.1-mini-2025-04-14"></span><span class="seg seg--a" style="--w:0.130%" title="mistral-medium-2505"></span><span class="seg seg--b" style="--w:0.050%" title="claude-sonnet-4-20250514-thinking-32k"></span><span class="seg seg--a" style="--w:0.040%" title="claude-3-5-sonnet-20241022"></span><span class="seg seg--b" style="--w:0.020%" title="llama-4-maverick-17b-128e-instruct"></span><span class="seg seg--a" style="--w:0.010%" title="claude-3-7-sonnet-20250219"></span></span></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+
+<section class="section" id="paper" aria-labelledby="paper-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="paper-h">How a maximal lottery ranks models. <span class="muted">No single model beats it head to head.</span></h2>
+</div>
+<div class="grid split-57">
+<div class="span-5 prose">
+<p>Each LMArena vote says which of two models answered one prompt better. A maximal lottery is a probability mix over the 23 models that no single model beats in a pairwise majority.</p>
+<p>The paper's variant adds rho, how far the mix of prompt languages may shift. At rho 0 it is the plain maximal lottery on all votes; at rho 1.0 it protects the worst language alone.</p>
+<p>The paper's Table 1 says the rho 0.4 lottery "attains the highest win rate in every subgroup and the best overall performance on held-out votes".</p>
+</div>
+<figure class="span-7 cohort panel-card" data-ui aria-labelledby="cohort-h">
+<h3 id="cohort-h">The vote cohort, after the paper's filter</h3>
+<ul class="bars">
+<li><span class="bars__name">English</span><span class="bars__track"><i style="--w:100%"></i></span><span class="bars__n">26,172</span></li>
+<li><span class="bars__name">Polish</span><span class="bars__track"><i style="--w:18.5%"></i></span><span class="bars__n">4,842</span></li>
+<li><span class="bars__name">Russian</span><span class="bars__track"><i style="--w:13.49%"></i></span><span class="bars__n">3,530</span></li>
+<li><span class="bars__name">Chinese</span><span class="bars__track"><i style="--w:9.8%"></i></span><span class="bars__n">2,565</span></li>
+</ul>
+<p class="cohort__foot">37,109 votes in 34,530 sessions. Only 4,624 votes sit in the 2,045 sessions with more than one vote.</p>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section" id="reproduction" style="--hm: 2" aria-labelledby="repro-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="repro-h">What we reproduced. <span class="muted">Released votes, the authors' resampling streams, our own solver.</span></h2>
+</div>
+<div class="grid split-57">
+<div class="span-5 prose">
+<p>We rebuilt the paper's filter from the public LMArena release and matched its vote counts exactly. With the authors' resampling streams, the held-out gap and Gemini 2.5 Pro's lottery weight match the paper's displayed two-decimal values within rounding.</p>
+<p>Table 1 has no released code, so we inferred its protocol; all its entries at rho 0.4 land within 0.6 points of the paper.</p>
+<div class="disclosures disclosures--inline">
+<details open>
+<summary><svg class="disc__icon lucide lucide-repeat-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg><span>The reproduction</span></summary>
+<p>Counts, the held-out gap and Gemini 2.5 Pro's weight use the authors' released resampling streams. Table 1's protocol was inferred because its code is not in the released repository. Our solver is scipy's HiGHS; the paper lists GUROBI and MOSEK.</p>
+</details>
+</div>
+</div>
+<div class="span-7 scroll-region" data-ui role="region" aria-label="Reproduced numbers" tabindex="0">
+<table class="spec">
+<thead><tr><th scope="col">Quantity</th><th scope="col">Paper</th><th scope="col">Ours</th></tr></thead>
+<tbody>
+<tr><th scope="row">Votes after the filter</th><td>37,109</td><td>37,109</td></tr>
+<tr><th scope="row">Held-out gap, test minus train, rho 0</th><td>-5.97</td><td>-5.972</td></tr>
+<tr><th scope="row">Held-out gap, rho 0.4</th><td>-3.24</td><td>-3.236</td></tr>
+<tr><th scope="row">Held-out gap, rho 1.0</th><td>-1.82</td><td>-1.818</td></tr>
+<tr><th scope="row">Gemini 2.5 Pro weight, percent, rho 0 / 0.4 / 1.0</th><td>72.97 / 51.86 / 34.60</td><td>72.966 / 51.859 / 34.601</td></tr>
+<tr><th scope="row">Table 1, rho 0.4, Russian</th><td>35.71</td><td>35.679</td></tr>
+<tr><th scope="row">Table 1, rho 0.4, overall</th><td>44.24</td><td>44.477</td></tr>
+<tr><th scope="row">Worst-language gain, rho 0.4 over rho 0, a post-hoc row with no preset tolerance</th><td>6.72</td><td>6.273</td></tr>
+<tr><th scope="row">Our LP against the authors' LP, 66 problems</th><td>ECOS solver</td><td>within 5.3e-12</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="extension" style="--hm: 2" aria-labelledby="ext-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="ext-h">Whole sessions held out, beside the paper's split. <span class="muted">The worst-language gain stays above 0 in both.</span></h2>
+</div>
+<div class="grid split-57">
+<div class="span-5 prose">
+<p>The paper resamples votes with replacement and then splits them 80/20, so 55.06 percent of test rows copy a training vote and 58.60 percent share a session with one (200 replications).</p>
+<p>We held out whole sessions instead, in 10,000 session-resampled worlds where no session and no vote sits on both sides. The gain is positive in 9,982 of 10,000 worlds.</p>
+</div>
+<div class="span-7 panel-card" data-ui>
+<h3 class="panel-card__h">Gain of rho 0.4 over rho 0 in the worst language, by held-out setting</h3>
+<div class="forest" role="table" aria-label="Worst-language gain of the robust lottery at rho 0.4 over the maximal lottery, by held-out setting"><div class="forest__row forest__row--head" role="row"><span role="columnheader">Setting</span><span role="columnheader" class="forest__axis-head">Gain in points, 95 percent interval</span><span role="columnheader">Estimate</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Whole sessions held out<small>10,000 worlds, the primary result</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:20.00%;--a:27.29%;--b:61.03%;--m:44.43%"><i class="forest__zero"></i><i class="forest__ci forest__ci--s"></i><i class="forest__dot forest__dot--s"></i></span></span><span role="cell" class="forest__val"><b>7.3</b> 2.2 to 12.3</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">The paper&#x27;s split, same worlds<small>copies of a vote may sit on both sides</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:20.00%;--a:24.00%;--b:59.18%;--m:41.94%"><i class="forest__zero"></i><i class="forest__ci forest__ci--r"></i><i class="forest__dot forest__dot--r"></i></span></span><span role="cell" class="forest__val"><b>6.6</b> 1.2 to 11.8</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">No copy of a vote crosses<small>2,000 worlds</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:20.00%;--a:27.74%;--b:61.03%;--m:44.39%"><i class="forest__zero"></i><i class="forest__ci forest__ci--s"></i><i class="forest__dot forest__dot--s"></i></span></span><span role="cell" class="forest__val"><b>7.3</b> 2.3 to 12.3</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Sessions no lottery saw before the seal<small>29,722 votes, 2,000 worlds</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:20.00%;--a:30.87%;--b:61.66%;--m:46.76%"><i class="forest__zero"></i><i class="forest__ci forest__ci--s"></i><i class="forest__dot forest__dot--s"></i></span></span><span role="cell" class="forest__val"><b>8.0</b> 3.3 to 12.5</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Latest 20 percent of votes by time<small>10,000 worlds; crosses 0</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:20.00%;--a:8.65%;--b:92.17%;--m:47.49%"><i class="forest__zero"></i><i class="forest__ci forest__ci--t"></i><i class="forest__dot forest__dot--t"></i></span></span><span role="cell" class="forest__val"><b>8.2</b> -3.4 to 21.7</span></div><div class="forest__row forest__row--axis" aria-hidden="true"><span></span><span class="forest__cell forest__ticks"><i style="--t:3.33%">-5</i><i style="--t:20.00%">0</i><i style="--t:36.67%">5</i><i style="--t:53.33%">10</i><i style="--t:70.00%">15</i><i style="--t:86.67%">20</i></span><span></span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section statement" id="statement" data-moment="letters-assemble" data-moment-opts='{"spread": 0.4}' aria-labelledby="statement-h">
+<div class="wrap">
+<h2 class="mo-la__type" id="statement-h">The lottery's gain survives unseen sessions</h2>
+<p class="mo-la__sub">Positive in 9,982 of 10,000 resampled worlds, against a locally hash-sealed rule: the interval's lower end must sit above 0.</p>
+</div>
+</section>
+
+<section class="section" id="ablation" style="--hm: 2" aria-labelledby="abl-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="abl-h">The size-matched ablation, 1,000 worlds. <span class="muted">Sessions add nothing measurable beyond whole votes.</span></h2>
+</div>
+<div class="grid split-57">
+<div class="span-5 prose">
+<p>A second locally hash-sealed design compares three split rules on 1,000 session-resampled worlds, 384 inner splits per rule, with test sides matched on distinct votes per language.</p>
+<p>Holding out whole sessions instead of whole votes changes the worst-language gain by -0.006 points (-0.979 to 1.050), inside the 2.0-point margin: a tie. Holding out whole votes instead of the paper's row copies changes it by 0.648 (-1.689 to 2.787), which crosses the margin, so duplicate leakage is inconclusive.</p>
+<p>That contrast stays open because of session resampling: inner-split noise is 16.6 percent of its variance, and without it a half-width of 2.041 points would remain (a projection). The row-copy rule also trains on 1.22 times as many distinct votes, so the contrast carries a training-size difference.</p>
+</div>
+<figure class="span-7 panel-card abl__panel" data-ui aria-labelledby="ablfig-h">
+<h3 id="ablfig-h" class="abl__h">Worst-language gain of rho 0.4 over rho 0, by split rule, 1,000 worlds</h3>
+<div class="forest" role="table" aria-label="Worst-language gain under each split rule, size-matched ablation, 1,000 worlds"><div class="forest__row forest__row--head" role="row"><span role="columnheader">Setting</span><span role="columnheader" class="forest__axis-head">Gain in points, 95 percent interval</span><span role="columnheader">Estimate</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Row copies, the paper&#x27;s split<small>copies of a vote may sit on both sides</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:13.33%;--a:25.31%;--b:85.65%;--m:57.43%"><i class="forest__zero"></i><i class="forest__ci forest__ci--r"></i><i class="forest__dot forest__dot--r"></i></span></span><span role="cell" class="forest__val"><b>6.6</b> 1.8 to 10.8</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Whole votes held out<small>no vote on both sides</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:13.33%;--a:37.01%;--b:84.51%;--m:61.75%"><i class="forest__zero"></i><i class="forest__ci forest__ci--v"></i><i class="forest__dot forest__dot--v"></i></span></span><span role="cell" class="forest__val"><b>7.3</b> 3.6 to 10.7</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Whole sessions held out<small>no session on both sides</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:13.33%;--a:37.54%;--b:83.50%;--m:61.71%"><i class="forest__zero"></i><i class="forest__ci forest__ci--s"></i><i class="forest__dot forest__dot--s"></i></span></span><span role="cell" class="forest__val"><b>7.3</b> 3.6 to 10.5</span></div><div class="forest__row forest__row--axis" aria-hidden="true"><span></span><span class="forest__cell forest__ticks"><i style="--t:13.33%">0</i><i style="--t:46.67%">5</i><i style="--t:80.00%">10</i></span><span></span></div></div>
+<h3 class="abl__h">The two contrasts against the 2.0-point tie margin</h3>
+<div class="forest" role="table" aria-label="Paired contrasts of the worst-language gain against the sealed tie margin"><div class="forest__row forest__row--head" role="row"><span role="columnheader">Setting</span><span role="columnheader" class="forest__axis-head">Contrast in points; band is the tie margin</span><span role="columnheader">Estimate</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Session leakage<small>whole sessions minus whole votes; tie</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:48.48%;--a:33.65%;--b:64.39%;--m:48.39%;--bl:18.18%;--br:78.79%"><i class="forest__band"></i><i class="forest__zero"></i><i class="forest__ci forest__ci--v"></i><i class="forest__dot forest__dot--v"></i></span></span><span role="cell" class="forest__val"><b>-0.006</b> -0.979 to 1.050</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Duplicate leakage<small>whole votes minus row copies; inconclusive</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:48.48%;--a:22.89%;--b:90.71%;--m:58.30%;--bl:18.18%;--br:78.79%"><i class="forest__band"></i><i class="forest__zero"></i><i class="forest__ci forest__ci--t"></i><i class="forest__dot forest__dot--t"></i></span></span><span role="cell" class="forest__val"><b>0.648</b> -1.689 to 2.787</span></div><div class="forest__row forest__row--axis" aria-hidden="true"><span></span><span class="forest__cell forest__ticks"><i style="--t:18.18%">-2</i><i style="--t:48.48%">0</i><i style="--t:78.79%">2</i></span><span></span></div></div>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section ground-inverse" id="explorer" style="--hm: 2" aria-labelledby="explorer-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="explorer-h">Resampled world explorer. <span class="muted">Open a saved world and compare the two split rules.</span></h2>
+</div>
+<p id="status" class="explorer__status" role="status" aria-live="polite" aria-busy="true">Loading the saved worlds</p>
+<div id="error" class="explorer__error" hidden>
+<p>The saved worlds could not be loaded, so the explorer has nothing to draw. Check the connection, then try again.</p>
+<button id="retry" class="btn btn--secondary" type="button">Retry loading the worlds</button>
+</div>
+<div id="app" class="explorer" hidden></div>
+</div>
+</section>
+
+<section class="section ground-inverse" id="compare" style="--hm: 2" aria-labelledby="cmp-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="cmp-h">Held-out win rate by language, rho 0 against rho 0.4</h2>
+</div>
+<p id="cmp-status" class="explorer__status">Loading the saved worlds</p>
+<div id="explorer-compare"></div>
+</div>
+</section>
+
+<section class="section" id="readings" style="--hm: 2" aria-labelledby="readings-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="readings-h">The Figure B.4 gap, side by side. <span class="muted">Post-hoc, each side paired within the same worlds.</span></h2>
+</div>
+<div class="grid split-57">
+<div class="span-5 prose">
+<h3>Train and held-out sides from rho 0 to rho 1.0, 10,000 worlds</h3>
+<p>The paper's caption reads the shrinking train-test gap as a sign that guarding against a shift "regularizes the learned mixture". Under the paper's split the gap shrinks by 4.5 points (1.1 to 7.8): the train overall win rate changes by -5.0 (-7.0 to -3.3) and the held-out one by -0.6 (-4.6 to 3.0), an interval that includes 0.</p>
+<p>With sessions held out the held-out change is +1.5 (-2.4 to 5.3), which also includes 0. At rho 0 the train win rate is 50 in every world, an identity of the paper's Definition 2, so part of the train side's fall is forced by the definition.</p>
+</div>
+<figure class="span-7 panel-card" data-ui aria-labelledby="b4fig-h">
+<h4 id="b4fig-h" class="panel-card__h">Change in overall win rate from rho 0 to rho 1.0, under each split rule</h4>
+<div class="forest" role="table" aria-label="Change from rho 0 to rho 1.0 in overall win rate, paired within each of 10,000 worlds"><div class="forest__row forest__row--head" role="row"><span role="columnheader">Setting</span><span role="columnheader" class="forest__axis-head">Change in points, 95 percent interval</span><span role="columnheader">Estimate</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Gap shrinkage<small>the paper&#x27;s split</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:40.00%;--a:45.45%;--b:79.09%;--m:62.37%"><i class="forest__zero"></i><i class="forest__ci forest__ci--r"></i><i class="forest__dot forest__dot--r"></i></span></span><span role="cell" class="forest__val"><b>4.5</b> 1.1 to 7.8</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Train side<small>the paper&#x27;s split</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:40.00%;--a:4.98%;--b:23.41%;--m:14.86%"><i class="forest__zero"></i><i class="forest__ci forest__ci--r"></i><i class="forest__dot forest__dot--r"></i></span></span><span role="cell" class="forest__val"><b>-5.0</b> -7.0 to -3.3</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Held-out side<small>the paper&#x27;s split; includes 0</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:40.00%;--a:17.05%;--b:54.84%;--m:37.23%"><i class="forest__zero"></i><i class="forest__ci forest__ci--t"></i><i class="forest__dot forest__dot--t"></i></span></span><span role="cell" class="forest__val"><b>-0.6</b> -4.6 to 3.0</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Gap shrinkage<small>sessions held out</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:40.00%;--a:56.20%;--b:92.41%;--m:73.78%"><i class="forest__zero"></i><i class="forest__ci forest__ci--s"></i><i class="forest__dot forest__dot--s"></i></span></span><span role="cell" class="forest__val"><b>6.8</b> 3.2 to 10.5</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Train side<small>sessions held out</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:40.00%;--a:4.90%;--b:21.04%;--m:13.62%"><i class="forest__zero"></i><i class="forest__ci forest__ci--s"></i><i class="forest__dot forest__dot--s"></i></span></span><span role="cell" class="forest__val"><b>-5.3</b> -7.0 to -3.8</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Held-out side<small>sessions held out; includes 0</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:40.00%;--a:27.82%;--b:66.44%;--m:47.41%"><i class="forest__zero"></i><i class="forest__ci forest__ci--t"></i><i class="forest__dot forest__dot--t"></i></span></span><span role="cell" class="forest__val"><b>1.5</b> -2.4 to 5.3</span></div><div class="forest__row forest__row--axis" aria-hidden="true"><span></span><span class="forest__cell forest__ticks"><i style="--t:15.00%">-5</i><i style="--t:40.00%">0</i><i style="--t:65.00%">5</i><i style="--t:90.00%">10</i></span><span></span></div></div>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="section" id="gemini" style="--hm: 2" aria-labelledby="gemini-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="gemini-h">Two more readings. <span class="muted">Against Gemini 2.5 Pro alone, and the two split rules in the same worlds.</span></h2>
+</div>
+<div class="grid split-57 gemini__grid">
+<div class="span-5 prose">
+<h3>Against Gemini 2.5 Pro alone, under each split rule</h3>
+<p>With whole sessions held out, the rho 0.4 lottery's lead is above 0 in Polish, Russian and Chinese, while English and the overall score cross 0. Under the paper's split the overall lead is 0.03 points (-2.97 to 3.69); the paper's own Table 1 margin is 0.02.</p>
+<h3>The two split rules in the same worlds, a protocol difference</h3>
+<p>Rerun with 192 inner splits on 2,000 of the sealed worlds, the paired difference is 0.7 points (-1.2 to 2.5). The lower end rules out the paper's split inflating the gain by the 2.0-point margin; the upper end crosses it, so the label stays inconclusive. At equal test rows the paper's split puts 1.43 times as many distinct votes on the test side, so the difference mixes leakage with test size.</p>
+</div>
+<div class="span-7 panel-card panel-card--grow" data-ui>
+<h4 class="panel-card__h">Lead of the rho 0.4 lottery over Gemini 2.5 Pro alone, whole sessions held out</h4>
+<div class="forest" role="table" aria-label="Robust lottery at rho 0.4 minus Gemini 2.5 Pro alone, held-out win rate with whole sessions held out"><div class="forest__row forest__row--head" role="row"><span role="columnheader">Setting</span><span role="columnheader" class="forest__axis-head">Gain in points, 95 percent interval</span><span role="columnheader">Estimate</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Polish</span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:16.67%;--a:35.09%;--b:79.43%;--m:56.77%"><i class="forest__zero"></i><i class="forest__ci forest__ci--s"></i><i class="forest__dot forest__dot--s"></i></span></span><span role="cell" class="forest__val"><b>9.6</b> 4.4 to 15.1</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Russian</span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:16.67%;--a:43.14%;--b:86.87%;--m:65.42%"><i class="forest__zero"></i><i class="forest__ci forest__ci--s"></i><i class="forest__dot forest__dot--s"></i></span></span><span role="cell" class="forest__val"><b>11.7</b> 6.4 to 16.8</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">Chinese</span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:16.67%;--a:41.71%;--b:85.85%;--m:63.82%"><i class="forest__zero"></i><i class="forest__ci forest__ci--s"></i><i class="forest__dot forest__dot--s"></i></span></span><span role="cell" class="forest__val"><b>11.3</b> 6.0 to 16.6</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">English<small>crosses 0</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:16.67%;--a:13.28%;--b:53.52%;--m:32.72%"><i class="forest__zero"></i><i class="forest__ci forest__ci--t"></i><i class="forest__dot forest__dot--t"></i></span></span><span role="cell" class="forest__val"><b>3.9</b> -0.8 to 8.8</span></div><div class="forest__row" role="row"><span role="cell" class="forest__label">All four languages<small>crosses 0</small></span><span role="cell" class="forest__cell"><span class="forest__track" aria-hidden="true" style="--z:16.67%;--a:8.81%;--b:39.27%;--m:23.30%"><i class="forest__zero"></i><i class="forest__ci forest__ci--t"></i><i class="forest__dot forest__dot--t"></i></span></span><span role="cell" class="forest__val"><b>1.6</b> -1.9 to 5.4</span></div><div class="forest__row forest__row--axis" aria-hidden="true"><span></span><span class="forest__cell forest__ticks"><i style="--t:16.67%">0</i><i style="--t:37.50%">5</i><i style="--t:58.33%">10</i><i style="--t:79.17%">15</i></span><span></span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="methods" style="--hm: 2" aria-labelledby="methods-h">
+<div class="wrap">
+<div class="section-head">
+<h2 id="methods-h">Study methods, limits and sources</h2>
+</div>
+<div class="disclosures disclosures--cols">
+<div class="disc-col">
+<details open>
+<summary><svg class="disc__icon lucide lucide-app-window" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg><span>The application</span></summary>
+<p>The explorer loads saved worlds from the validated result file: every world with a gain at or below 0, the smallest and largest of all 10,000, and the first worlds in run order. It shows each world's held-out win rates per language under both split rules and saves a world record that <code>tools/check_export.py</code> checks against the page's data and its hash. The page names models only; no conversation text from the votes is shown.</p>
+</details>
+<details open>
+<summary><svg class="disc__icon lucide lucide-flask-conical" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg><span>The extension</span></summary>
+<p>The protocol was locally hash-sealed before the run. Each world resamples whole sessions, splits them 80/20 repeatedly with no session and no vote on both sides, and fits the lotteries on the training side. The gain survives if the interval's lower end is above 0. The size-matched ablation was sealed separately; its first attempt stopped after 275 of 1,000 worlds, and the resume ran the other 725 with the kept files unchanged.</p>
+</details>
+<details open>
+<summary><svg class="disc__icon lucide lucide-file-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/></svg><span>Evidence</span></summary>
+<p>A second implementation recomputed the primary endpoints from the stored per-world results (42 of 42 checks, 9 of 9 planted corruptions rejected), and a clean rerun reproduced the six per-world result files byte for byte. For the ablation it recomputed both contrasts from the 40 world chunks (9 of 9 planted corruptions rejected), found 0 shared sessions and 0 shared votes across the session split in 100 audited worlds, and a clean rerun reproduced the first 50 of 1,000 worlds byte for byte.</p>
+</details>
+</div>
+<div class="disc-col">
+<details open>
+<summary><svg class="disc__icon lucide lucide-ruler" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg><span>Methods and limits</span></summary>
+<ul>
+<li>One dataset and one grouping, prompt language, with rho at 0, 0.4 and 1.0 in the extension.</li>
+<li>Sessions are not users: the release has no user identifier, and only 4,624 of 37,109 votes sit in sessions with more than one vote.</li>
+<li>Held-out levels depend on test-set size because margins are smoothed and the metric takes a minimum over 23 opponents, so compare rules as paired contrasts.</li>
+<li>Training on each language's earliest votes and testing on its latest gives an interval that crosses 0.</li>
+</ul>
+</details>
+<details open>
+<summary><svg class="disc__icon lucide lucide-scale" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg><span>Sources and licences</span></summary>
+<ul>
+<li>Paper: Khalaf, Wang, Halpern, Shapira, Calmon and Procaccia, <a class="link" href="https://arxiv.org/abs/2602.21297">Robust AI Evaluation through Maximal Lotteries</a>, ICML 2026, PMLR volume 306.</li>
+<li>Votes: <a class="link" href="https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k">lmarena-ai/arena-human-preference-140k</a>, revision <code>6322995</code>, CC-BY-4.0.</li>
+<li>The authors' code has no licence; it was read and run privately for the solver cross-check and nothing from it is copied here.</li>
+<li>Fonts: Geist and Geist Mono, SIL Open Font License. Page system: tasteskill kit, MIT.</li>
+</ul>
+</details>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="closing" id="contact" aria-labelledby="close-h">
+<div class="wrap">
+<div class="closing__cta close--word">
+<div class="section-head--split">
+<div><h2 id="close-h">The explorer and its world records</h2><p class="t-lead">Pick a saved world, compare the two split rules and download its record.</p></div>
+<a class="btn btn--primary" href="#explorer">Compare split rules<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</div>
+<p class="close__word" aria-hidden="true">Maximal lotteries</p>
+</div>
+<div class="closing__links">
+<div class="grid">
+<div class="span-4 stack-4">
+<h3>The study</h3>
+<ul class="footer__list"><li><a class="link" href="#paper">The paper's method</a></li><li><a class="link" href="#reproduction">Reproduced numbers</a></li><li><a class="link" href="#extension">Held-out sessions</a></li><li><a class="link" href="#methods">Methods and limits</a></li></ul>
+</div>
+<div class="span-4 stack-4">
+<h3>Sources</h3>
+<ul class="footer__list"><li><a class="link" href="https://arxiv.org/abs/2602.21297">The paper on arXiv</a></li><li><a class="link" href="https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k">The vote release</a></li></ul>
+</div>
+<div class="span-4 stack-4 footer__lines">
+<p>Built by Harsh Kashyap.</p>
+<p>An independent study of Robust AI Evaluation through Maximal Lotteries; not affiliated with or endorsed by its authors.</p>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+<a class="btn btn--primary" href="#explorer">Compare split rules</a>
+</nav>
+<script type="module" src="./assets/system.js"></script>
+<script type="module" src="./assets/motion/motion.js"></script>
+<script type="module" src="./assets/layout/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+ "rows_release": 135634,
+ "ids_unique_release": true,
+ "languages": [
+  "en",
+  "pl",
+  "ru",
+  "zh"
+ ],
+ "rows_filtered": 37109,
+ "rows_per_language": {
+  "en": 26172,
+  "pl": 4842,
+  "ru": 3530,
+  "zh": 2565
+ },
+ "sessions": 34530,
+ "sessions_with_more_than_one_vote": 2045,
+ "votes_in_multi_vote_sessions": 4624,
+ "share_votes_in_multi_vote_sessions": 0.12460589075426447,
+ "max_votes_per_session": 9,
+ "session_size_counts": {
+  "1": 32485,
+  "2": 1691,
+  "3": 245,
+  "4": 69,
+  "5": 22,
+  "6": 10,
+  "7": 4,
+  "8": 3,
+  "9": 1
+ },
+ "sessions_with_more_than_one_language": 56,
+ "timestamp_min": "2025-04-17 03:04:25.829446",
+ "timestamp_max": "2025-07-24 23:45:51.625432",
+ "dev_slice_rule": "sha256(evaluation_session_id) as integer mod 5 == 0",
+ "dev_rows": 7387,
+ "dev_sessions": 6879,
+ "slim_sha256": "166828cddd1d583b634785ca4575b8caa05493b807fec0a1ba39fdce0049a68d"
+}

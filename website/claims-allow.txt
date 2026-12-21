@@ -1,0 +1,8 @@
+# Structural numbers on the page that are not results: axis ticks, the conference year, the proceedings volume
+# and the dataset revision.
+5
+10
+15
+2026
+306
+6322995

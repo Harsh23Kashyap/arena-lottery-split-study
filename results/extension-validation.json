@@ -1,0 +1,473 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/control-heldout.jsonl": "a3c533d75613dae0df2d526020d88e89b044cb4a6d23942fff2cb4b1360a6408",
+  "results/extension/control-weights.jsonl": "75e369017ba156cc1f37e0979cce231e5d93498e71413e6cd3dd1d455b38b061",
+  "results/extension/endpoints.json": "d163c993ecf3c6375892fe4c27c5f03ee9f803a544a5b793ebe3f883985399fa",
+  "results/extension/primary_sessions.jsonl": "77161b988841dda71b348c78d1815d46c6df6a8ccb9af9efdad6c54ee0fb35b2",
+  "results/extension/progress.jsonl": "877d870ede6385217ddd200899131f4a2a619a0486ef76d5dc414e3d4956f6f5",
+  "results/extension/secondary_time.jsonl": "c3a9a7974993db6ac04c7fa68e47423c82b5dcb791b21d2a747849a051bd0bc9",
+  "results/extension/secondary_untouched.jsonl": "d7a8f5578a4498142906863b1c6f893ca867dbbb07bcec3d1c6dea696df9b1d0",
+  "results/extension/secondary_votes.jsonl": "b572caa9527e48024ed5223964a3ed50b4370a3c191b668276cdf7a75adf6155",
+  "results/rerun/work/pkg/results/extension/control-heldout.jsonl": "a3c533d75613dae0df2d526020d88e89b044cb4a6d23942fff2cb4b1360a6408",
+  "results/rerun/work/pkg/results/extension/control-weights.jsonl": "75e369017ba156cc1f37e0979cce231e5d93498e71413e6cd3dd1d455b38b061",
+  "results/rerun/work/pkg/results/extension/primary_sessions.jsonl": "77161b988841dda71b348c78d1815d46c6df6a8ccb9af9efdad6c54ee0fb35b2",
+  "results/rerun/work/pkg/results/extension/progress.jsonl": "dad9d37e31adf7d2cc4ae535c365bf77eab5f73f86e8c128f98e9cc28b45749f",
+  "results/rerun/work/pkg/results/extension/secondary_time.jsonl": "c3a9a7974993db6ac04c7fa68e47423c82b5dcb791b21d2a747849a051bd0bc9",
+  "results/rerun/work/pkg/results/extension/secondary_untouched.jsonl": "d7a8f5578a4498142906863b1c6f893ca867dbbb07bcec3d1c6dea696df9b1d0",
+  "results/rerun/work/pkg/results/extension/secondary_votes.jsonl": "b572caa9527e48024ed5223964a3ed50b4370a3c191b668276cdf7a75adf6155"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "primary_sessions: record count",
+   "ok": true,
+   "detail": "10000 of 10000"
+  },
+  {
+   "name": "primary_sessions: seed set and order",
+   "ok": true,
+   "detail": "seeds equal the protocol range in increasing order"
+  },
+  {
+   "name": "primary_sessions: structure (rules, four lotteries, five entries)",
+   "ok": true,
+   "detail": "0 malformed blocks"
+  },
+  {
+   "name": "primary_sessions: bounds 0 to 50 on every win rate",
+   "ok": true,
+   "detail": "0 blocks out of bounds"
+  },
+  {
+   "name": "primary_sessions: LP identities (rho 0 train overall = 50; rho 1 best worst-language train; rho 0 best pooled train)",
+   "ok": true,
+   "detail": "0 blocks violate; largest deviation 7.11e-15 points"
+  },
+  {
+   "name": "secondary_votes: record count",
+   "ok": true,
+   "detail": "2000 of 2000"
+  },
+  {
+   "name": "secondary_votes: seed set and order",
+   "ok": true,
+   "detail": "seeds equal the protocol range in increasing order"
+  },
+  {
+   "name": "secondary_votes: structure (rules, four lotteries, five entries)",
+   "ok": true,
+   "detail": "0 malformed blocks"
+  },
+  {
+   "name": "secondary_votes: bounds 0 to 50 on every win rate",
+   "ok": true,
+   "detail": "0 blocks out of bounds"
+  },
+  {
+   "name": "secondary_votes: LP identities (rho 0 train overall = 50; rho 1 best worst-language train; rho 0 best pooled train)",
+   "ok": true,
+   "detail": "0 blocks violate; largest deviation 0.00e+00 points"
+  },
+  {
+   "name": "secondary_time: record count",
+   "ok": true,
+   "detail": "10000 of 10000"
+  },
+  {
+   "name": "secondary_time: seed set and order",
+   "ok": true,
+   "detail": "seeds equal the protocol range in increasing order"
+  },
+  {
+   "name": "secondary_time: structure (rules, four lotteries, five entries)",
+   "ok": true,
+   "detail": "0 malformed blocks"
+  },
+  {
+   "name": "secondary_time: bounds 0 to 50 on every win rate",
+   "ok": true,
+   "detail": "0 blocks out of bounds"
+  },
+  {
+   "name": "secondary_time: LP identities (rho 0 train overall = 50; rho 1 best worst-language train; rho 0 best pooled train)",
+   "ok": true,
+   "detail": "0 blocks violate; largest deviation 3.55e-14 points"
+  },
+  {
+   "name": "secondary_untouched: record count",
+   "ok": true,
+   "detail": "2000 of 2000"
+  },
+  {
+   "name": "secondary_untouched: seed set and order",
+   "ok": true,
+   "detail": "seeds equal the protocol range in increasing order"
+  },
+  {
+   "name": "secondary_untouched: structure (rules, four lotteries, five entries)",
+   "ok": true,
+   "detail": "0 malformed blocks"
+  },
+  {
+   "name": "secondary_untouched: bounds 0 to 50 on every win rate",
+   "ok": true,
+   "detail": "0 blocks out of bounds"
+  },
+  {
+   "name": "secondary_untouched: LP identities (rho 0 train overall = 50; rho 1 best worst-language train; rho 0 best pooled train)",
+   "ok": true,
+   "detail": "0 blocks violate; largest deviation 0.00e+00 points"
+  },
+  {
+   "name": "control: held-out seeds 42 + 100000 b, b = 0..199",
+   "ok": true,
+   "detail": "200 records"
+  },
+  {
+   "name": "control: weight seeds 1 + 100000 b, b = 0..199",
+   "ok": true,
+   "detail": "200 records"
+  },
+  {
+   "name": "control: simplex, bounds and rho 0 identity on every held-out row",
+   "ok": true,
+   "detail": "0 violations"
+  },
+  {
+   "name": "control: weight vectors on the simplex",
+   "ok": true,
+   "detail": "0 violations"
+  },
+  {
+   "name": "control R3: overall gap within 0.10 of the paper",
+   "ok": true,
+   "detail": "largest difference 0.0041"
+  },
+  {
+   "name": "control R4: Table 1 entries within 1.5 (protocol inferred)",
+   "ok": true,
+   "detail": "largest difference 0.5839"
+  },
+  {
+   "name": "control R5: Gemini 2.5 Pro weight within 1.0 of the paper",
+   "ok": true,
+   "detail": "largest difference 0.0035"
+  },
+  {
+   "name": "progress: every part ended with return code 0",
+   "ok": true,
+   "detail": "{'control': 0, 'primary_sessions': 0, 'secondary_votes': 0, 'secondary_time': 0, 'secondary_untouched': 0, 'analyze': 0}"
+  },
+  {
+   "name": "receipts: six gzip receipts, all return code 0",
+   "ok": true,
+   "detail": "analyze.json.gz, control.json.gz, primary_sessions.json.gz, secondary_time.json.gz, secondary_untouched.json.gz, secondary_votes.json.gz"
+  },
+  {
+   "name": "recomputed summaries equal the producer's endpoints.json to its 3-decimal rounding, labels identical",
+   "ok": true,
+   "detail": "528 numbers compared, 0 differ, 1 recomputed fields not reported by the producer"
+  },
+  {
+   "name": "raw outputs byte-identical to the clean rerun's regeneration (sha256)",
+   "ok": true,
+   "detail": "primary_sessions.jsonl: same, secondary_votes.jsonl: same, secondary_time.jsonl: same, secondary_untouched.jsonl: same, control-heldout.jsonl: same, control-weights.jsonl: same"
+  },
+  {
+   "name": "data count languages",
+   "ok": true,
+   "detail": "['en', 'pl', 'ru', 'zh'] (expected ['en', 'pl', 'ru', 'zh'])"
+  },
+  {
+   "name": "data count rows_filtered",
+   "ok": true,
+   "detail": "37109 (expected 37109)"
+  },
+  {
+   "name": "data count rows_per_language",
+   "ok": true,
+   "detail": "{'en': 26172, 'pl': 4842, 'ru': 3530, 'zh': 2565} (expected {'en': 26172, 'pl': 4842, 'ru': 3530, 'zh': 2565})"
+  },
+  {
+   "name": "data count sessions",
+   "ok": true,
+   "detail": "34530 (expected 34530)"
+  },
+  {
+   "name": "data count sessions_multi_vote",
+   "ok": true,
+   "detail": "2045 (expected 2045)"
+  },
+  {
+   "name": "data count votes_in_multi_vote_sessions",
+   "ok": true,
+   "detail": "4624 (expected 4624)"
+  },
+  {
+   "name": "data count sessions_two_languages",
+   "ok": true,
+   "detail": "56 (expected 56)"
+  },
+  {
+   "name": "data count dev_votes",
+   "ok": true,
+   "detail": "7387 (expected 7387)"
+  },
+  {
+   "name": "data count dev_sessions",
+   "ok": true,
+   "detail": "6879 (expected 6879)"
+  },
+  {
+   "name": "data count untouched_votes",
+   "ok": true,
+   "detail": "29722 (expected 29722)"
+  },
+  {
+   "name": "seal: every sealed file still has its frozen sha256",
+   "ok": true,
+   "detail": "15 files, changed: []"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two primary worlds",
+   "rejected": true,
+   "caught_by": "primary_sessions: seed set and order"
+  },
+  {
+   "name": "score change: +0.5 on one held-out win rate in one world",
+   "rejected": true,
+   "caught_by": "recomputed summaries equal the producer's endpoints.json to its 3-decimal rounding, labels identical"
+  },
+  {
+   "name": "score change: worst language at rho 0.4 lowered by 10 in one world",
+   "rejected": true,
+   "caught_by": "recomputed summaries equal the producer's endpoints.json to its 3-decimal rounding, labels identical"
+  },
+  {
+   "name": "membership change: one world replaced by a copy of its neighbour",
+   "rejected": true,
+   "caught_by": "primary_sessions: seed set and order"
+  },
+  {
+   "name": "membership change: last world dropped",
+   "rejected": true,
+   "caught_by": "secondary_untouched: record count"
+  },
+  {
+   "name": "label flip: session and copy rule swapped in one world",
+   "rejected": true,
+   "caught_by": "recomputed summaries equal the producer's endpoints.json to its 3-decimal rounding, labels identical"
+  },
+  {
+   "name": "label flip: rho 0 and rho 0.4 swapped in one world",
+   "rejected": true,
+   "caught_by": "primary_sessions: LP identities (rho 0 train overall = 50; rho 1 best worst-language train; rho 0 best pooled train)"
+  },
+  {
+   "name": "label flip: Polish and Russian entries swapped in one vector",
+   "rejected": true,
+   "caught_by": "recomputed summaries equal the producer's endpoints.json to its 3-decimal rounding, labels identical"
+  },
+  {
+   "name": "score change: one control lottery weight off the simplex",
+   "rejected": true,
+   "caught_by": "control: weight vectors on the simplex"
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "mean": 7.327708325947035,
+   "p2.5": 2.185875548218147,
+   "p97.5": 12.309159979716972,
+   "sd": 2.6173973747017905,
+   "sd_ddof0": 2.6172665015611454,
+   "n": 10000,
+   "share_positive": 0.9982
+  },
+  "primary_label": "survives",
+  "leakage_contrast_D": {
+   "mean": 0.7464811197163481,
+   "p2.5": -3.6307289080230367,
+   "p97.5": 4.860165598734239,
+   "sd": 2.1677038800485087,
+   "sd_ddof0": 2.167595492144741,
+   "n": 10000,
+   "share_positive": 0.6444
+  },
+  "leakage_label": "inconclusive",
+  "copy_rule_gain": {
+   "mean": 6.581227206230688,
+   "p2.5": 1.1989479813728496,
+   "p97.5": 11.754048795776177,
+   "sd": 2.7237982970341936,
+   "sd_ddof0": 2.7236621037144237,
+   "n": 10000,
+   "share_positive": 0.9952
+  },
+  "secondary_worst_language_gain": {
+   "secondary_votes": {
+    "rows": {
+     "mean": 6.5354787319915015,
+     "p2.5": 1.2561227708551483,
+     "p97.5": 11.828711238680889,
+     "sd": 2.7508004581477223,
+     "sd_ddof0": 2.7501126720491738,
+     "n": 2000,
+     "share_positive": 0.9925
+    },
+    "vote": {
+     "mean": 7.316995727499501,
+     "p2.5": 2.3210195690725866,
+     "p97.5": 12.308421114045965,
+     "sd": 2.6179412654751344,
+     "sd_ddof0": 2.617286698327642,
+     "n": 2000,
+     "share_positive": 0.998
+    }
+   },
+   "secondary_time": {
+    "time": {
+     "mean": 8.246442689192504,
+     "p2.5": -3.40540446330292,
+     "p97.5": 21.65041820822117,
+     "sd": 6.644569990097717,
+     "sd_ddof0": 6.644237753292084,
+     "n": 10000,
+     "share_positive": 0.9037
+    }
+   },
+   "secondary_untouched": {
+    "session": {
+     "mean": 8.029455049509542,
+     "p2.5": 3.2613737540681527,
+     "p97.5": 12.49688683024632,
+     "sd": 2.4217770729701495,
+     "sd_ddof0": 2.4211715530024476,
+     "n": 2000,
+     "share_positive": 0.9995
+    },
+    "rows": {
+     "mean": 7.158142326988521,
+     "p2.5": 2.20241823059579,
+     "p97.5": 12.096797006898324,
+     "sd": 2.524967743052073,
+     "sd_ddof0": 2.5243364221913356,
+     "n": 2000,
+     "share_positive": 0.9975
+    }
+   }
+  },
+  "robust_minus_gemini_session_rule": {
+   "en": {
+    "mean": 3.8529859891453744,
+    "p2.5": -0.813851597981264,
+    "p97.5": 8.846139276054368,
+    "sd": 2.4735518226062436,
+    "sd_ddof0": 2.473428141923019,
+    "n": 10000,
+    "share_positive": 0.9459
+   },
+   "pl": {
+    "mean": 9.62617324232506,
+    "p2.5": 4.420931328092041,
+    "p97.5": 15.063143602101162,
+    "sd": 2.719292019807688,
+    "sd_ddof0": 2.7191560518074125,
+    "n": 10000,
+    "share_positive": 0.9998
+   },
+   "ru": {
+    "mean": 11.700291865495645,
+    "p2.5": 6.3528310077407655,
+    "p97.5": 16.849304104135552,
+    "sd": 2.706492213739973,
+    "sd_ddof0": 2.706356885746002,
+    "n": 10000,
+    "share_positive": 1.0
+   },
+   "zh": {
+    "mean": 11.316409665191907,
+    "p2.5": 6.010395013889833,
+    "p97.5": 16.604547038794102,
+    "sd": 2.7011192464701512,
+    "sd_ddof0": 2.70098418713126,
+    "n": 10000,
+    "share_positive": 1.0
+   },
+   "overall": {
+    "mean": 1.5909427480483338,
+    "p2.5": -1.8856955297366538,
+    "p97.5": 5.425043040160532,
+    "sd": 1.8448856284125328,
+    "sd_ddof0": 1.8447933818248896,
+    "n": 10000,
+    "share_positive": 0.8102
+   }
+  },
+  "control": {
+   "dup_share_mean": 0.5506180844470862,
+   "session_share_mean": 0.5859840358478203,
+   "R3": {
+    "rho=0.0": -5.972358248456112,
+    "rho=0.4": -3.2358687702813893,
+    "rho=1.0": -1.818494806769329
+   },
+   "R3_se": {
+    "rho=0.0": 0.3348124177445175,
+    "rho=0.4": 0.2277258127831641,
+    "rho=1.0": 0.20159317118639292
+   },
+   "R4": {
+    "rho=0.0": [
+     40.56264525276523,
+     32.95364325004885,
+     29.40629165041842,
+     32.02693807799948,
+     44.0276417515439
+    ],
+    "rho=0.4": [
+     42.02762730121516,
+     38.08416098183841,
+     35.67888751632418,
+     37.673860894620226,
+     44.47673385612261
+    ]
+   },
+   "R5": {
+    "rho=0.0": 72.96648079529757,
+    "rho=0.4": 51.85878520995363,
+    "rho=1.0": 34.6013775189673
+   }
+  },
+  "data_counts": {
+   "shards": 7,
+   "languages": [
+    "en",
+    "pl",
+    "ru",
+    "zh"
+   ],
+   "rows_filtered": 37109,
+   "rows_per_language": {
+    "en": 26172,
+    "pl": 4842,
+    "ru": 3530,
+    "zh": 2565
+   },
+   "sessions": 34530,
+   "sessions_multi_vote": 2045,
+   "votes_in_multi_vote_sessions": 4624,
+   "sessions_two_languages": 56,
+   "dev_votes": 7387,
+   "dev_sessions": 6879,
+   "untouched_votes": 29722
+  }
+ },
+ "not_covered": [
+  "Split membership inside each nested world is not stored in the outputs, so the no-crossing property of the session rule is checked only by the producer's tests, not here.",
+  "Held-out win rates are not recomputed from votes (that needs the producer's resampling streams); they are checked by LP identities, bounds and agreement with the producer's summary."
+ ]
+}

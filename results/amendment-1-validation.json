@@ -1,0 +1,143 @@
+{
+ "validator": "validate/validate_amendment.py",
+ "inputs": {
+  "results/amendment-1/amended_sessions.jsonl": "3bdd267e497d805566cb5d20783dfeee90d31b5a5958667a875fc18812d4e8ba",
+  "results/amendment-1/endpoints.json": "51a288dc97f41ef21533f7819e6d278171a259e7715139e1b8641f9a0a8aacab"
+ },
+ "worlds": 2000,
+ "n_inner": 192,
+ "recomputed": {
+  "D_amended_mean": 0.7428,
+  "D_amended_p2.5": -1.2049,
+  "D_amended_p97.5": 2.4531,
+  "label": "inconclusive",
+  "G_session_amended_mean": 7.3042,
+  "cov_D16_D192": 0.4232,
+  "cov_half_a_half_b": 0.4622,
+  "var_D16": 4.6502,
+  "var_D192": 0.8656
+ },
+ "checks": [
+  {
+   "name": "D_amended mean",
+   "ok": true,
+   "detail": "0.7428 vs 0.743"
+  },
+  {
+   "name": "D_amended p2.5",
+   "ok": true,
+   "detail": "-1.2049 vs -1.205"
+  },
+  {
+   "name": "D_amended p97.5",
+   "ok": true,
+   "detail": "2.4531 vs 2.453"
+  },
+  {
+   "name": "percentile written out matches numpy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "decision label",
+   "ok": true,
+   "detail": "inconclusive vs inconclusive"
+  },
+  {
+   "name": "G amended mean",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cov D16 D192",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cov halves",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var D16",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "var D192",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "both parts returned 0",
+   "ok": true
+  }
+ ],
+ "structural_problems": [],
+ "corruption_tests": [
+  {
+   "name": "two worlds swapped",
+   "rejected": true,
+   "failed_checks": [
+    "seed list differs from 20,000,000 to 20,001,999 in order"
+   ]
+  },
+  {
+   "name": "one world dropped",
+   "rejected": true,
+   "failed_checks": [
+    "seed list differs from 20,000,000 to 20,001,999 in order"
+   ]
+  },
+  {
+   "name": "session rho 0.4 raised 3 points in 400 worlds",
+   "rejected": true,
+   "failed_checks": [
+    "world 20000000 session rho=0.4: halves do not average to the 192-split mean"
+   ]
+  },
+  {
+   "name": "rule labels swapped",
+   "rejected": true,
+   "failed_checks": [
+    "world 20000000 session rho=0.0: halves do not average to the 192-split mean"
+   ]
+  },
+  {
+   "name": "copy-rule rho 0 and rho 0.4 swapped in 1,000 worlds",
+   "rejected": true,
+   "failed_checks": [
+    "world 20000000 rows rho=0.0: halves do not average to the 192-split mean"
+   ]
+  },
+  {
+   "name": "n_inner changed in one world",
+   "rejected": true,
+   "failed_checks": [
+    "world 20000003: n_inner 16"
+   ]
+  },
+  {
+   "name": "one train value above 50",
+   "rejected": true,
+   "failed_checks": [
+    "world 20000007 rows rho=1.0 train: shape or bound"
+   ]
+  },
+  {
+   "name": "one half mean tampered",
+   "rejected": true,
+   "failed_checks": [
+    "world 20000009 session rho=0.4: halves do not average to the 192-split mean"
+   ]
+  },
+  {
+   "name": "overall moved into a language slot",
+   "rejected": true,
+   "failed_checks": [
+    "world 20000000 session rho=0.0: halves do not average to the 192-split mean"
+   ]
+  }
+ ],
+ "passed": true
+}

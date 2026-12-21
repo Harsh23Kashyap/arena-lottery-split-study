@@ -1,0 +1,75 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh copy of the 15 sealed files plus scripts/prepare_data.py in results/rerun/work/pkg; new venv from environment/uv.lock with uv sync --frozen --no-cache (UV_NO_CACHE=1); PYTHONDONTWRITEBYTECODE=1; slim.parquet rebuilt from the raw shards into a new cache path; pytest run with its cache disabled",
+ "commands": [
+  "cd ../../toolkit && PRT_HEAVY_GB=4 python3 -m prt heavy -- ./results/rerun/run_clean.sh",
+  "python3 validate/compare_rerun.py"
+ ],
+ "compared": [
+  "results/extension/control-heldout.jsonl (sha256)",
+  "results/extension/control-weights.jsonl (sha256)",
+  "results/extension/primary_sessions.jsonl (sha256)",
+  "results/extension/secondary_votes.jsonl (sha256)",
+  "results/extension/secondary_time.jsonl (sha256)",
+  "results/extension/secondary_untouched.jsonl (sha256)",
+  "results/extension/endpoints.json (all 791 fields)",
+  "slim.parquet rebuilt from the raw shards (sha256 against PROTOCOL.md)",
+  "results/baseline/cohort-structure.json (every field)",
+  "receipts return codes"
+ ],
+ "excluded_fields": [
+  "timings (progress.jsonl times and seconds, receipt seconds)",
+  "receipt cmd, cwd and stdout (paths differ)"
+ ],
+ "tolerances": {
+  "raw outputs": "byte-identical expected",
+  "endpoints.json": "exact; fallback per PROTOCOL.md: every mean within 0.05 points and identical decision labels",
+  "slim.parquet": "sha256 equal to PROTOCOL.md"
+ },
+ "matched": true,
+ "exact_endpoints": true,
+ "largest_endpoint_difference": 0.0,
+ "decision_labels_identical": true,
+ "raw_outputs": {
+  "control-heldout.jsonl": {
+   "original": "a3c533d75613dae0df2d526020d88e89b044cb4a6d23942fff2cb4b1360a6408",
+   "rerun": "a3c533d75613dae0df2d526020d88e89b044cb4a6d23942fff2cb4b1360a6408",
+   "identical": true
+  },
+  "control-weights.jsonl": {
+   "original": "75e369017ba156cc1f37e0979cce231e5d93498e71413e6cd3dd1d455b38b061",
+   "rerun": "75e369017ba156cc1f37e0979cce231e5d93498e71413e6cd3dd1d455b38b061",
+   "identical": true
+  },
+  "primary_sessions.jsonl": {
+   "original": "77161b988841dda71b348c78d1815d46c6df6a8ccb9af9efdad6c54ee0fb35b2",
+   "rerun": "77161b988841dda71b348c78d1815d46c6df6a8ccb9af9efdad6c54ee0fb35b2",
+   "identical": true
+  },
+  "secondary_votes.jsonl": {
+   "original": "b572caa9527e48024ed5223964a3ed50b4370a3c191b668276cdf7a75adf6155",
+   "rerun": "b572caa9527e48024ed5223964a3ed50b4370a3c191b668276cdf7a75adf6155",
+   "identical": true
+  },
+  "secondary_time.jsonl": {
+   "original": "c3a9a7974993db6ac04c7fa68e47423c82b5dcb791b21d2a747849a051bd0bc9",
+   "rerun": "c3a9a7974993db6ac04c7fa68e47423c82b5dcb791b21d2a747849a051bd0bc9",
+   "identical": true
+  },
+  "secondary_untouched.jsonl": {
+   "original": "d7a8f5578a4498142906863b1c6f893ca867dbbb07bcec3d1c6dea696df9b1d0",
+   "rerun": "d7a8f5578a4498142906863b1c6f893ca867dbbb07bcec3d1c6dea696df9b1d0",
+   "identical": true
+  }
+ },
+ "slim_sha256": "166828cddd1d583b634785ca4575b8caa05493b807fec0a1ba39fdce0049a68d",
+ "rerun_part_seconds": {
+  "control": 40.284,
+  "primary_sessions": 1712.283,
+  "secondary_votes": 407.894,
+  "secondary_time": 82.433,
+  "secondary_untouched": 416.596,
+  "analyze": 3.097
+ },
+ "differences": []
+}
