@@ -171,6 +171,7 @@ function render(data: Explorer): void {
     const rec = w[r];
     const p = el("div", { class: `cmp__panel cmp__panel--${r}` });
     p.append(el("h3", {}, RULE_NAMES[r]));
+    p.append(el("p", { class: "field__hint" }, "Both panels use the same 0–50 win-rate scale."));
     const w0 = worst(rec.rho0);
     const w4 = worst(rec.rho04);
     const c = r === "s" ? "var(--accent)" : "var(--ochre)";
@@ -178,8 +179,8 @@ function render(data: Explorer): void {
       const row = el("div", { class: `lang${i === w4 ? " is-worst" : ""}` });
       const track = el("span", { class: "lang__track", "aria-hidden": "true" });
       track.style.setProperty("--c", c);
-      const a = el("i", { class: "r0" }); a.style.setProperty("--x", pct(rec.rho0[i], 20, 55));
-      const b = el("i", { class: "r4" }); b.style.setProperty("--x", pct(rec.rho04[i], 20, 55));
+      const a = el("i", { class: "r0" }); a.style.setProperty("--x", pct(rec.rho0[i], 0, 50));
+      const b = el("i", { class: "r4" }); b.style.setProperty("--x", pct(rec.rho04[i], 0, 50));
       track.append(a, b);
       row.append(el("span", { class: "lang__name" }, LANG_NAMES[code]), track, el("span", { class: "lang__v" }, `${nf1.format(rec.rho0[i])} to ${nf1.format(rec.rho04[i])}`));
       p.append(row);
